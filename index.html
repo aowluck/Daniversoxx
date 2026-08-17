@@ -1,0 +1,3245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DANIVERSOXX — Your roadmap to what you want to become</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{
+    --bg:#0A0F1C;
+    --surface:#111a2e;
+    --surface-2:#16213a;
+    --line:#243252;
+    --text:#E8ECF4;
+    --muted:#8B96AC;
+    --accent:#00D9C0;
+    --accent-dim:#0a3f3a;
+    --amber:#FFB454;
+    --danger:#FF6B6B;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  button{font-family:inherit;cursor:pointer;}
+  ::selection{background:var(--accent);color:#04120f;}
+
+  .contours{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(0,217,192,0.07), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(255,180,84,0.05), transparent 45%);
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(10,15,28,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;letter-spacing:0.3px;}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);}
+  nav.links{display:flex;gap:28px;align-items:center;}
+  nav.links a{font-size:14.5px;color:var(--muted);transition:color .2s;white-space:nowrap;}
+  nav.links a:hover{color:var(--text);}
+  nav.links a.cta{
+    color:#04120f;background:var(--accent);padding:9px 18px;border-radius:100px;font-weight:600;
+  }
+  .search-trigger{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:100px;
+    width:34px;height:34px;color:var(--text);font-size:14px;
+  }
+  .search-trigger:hover{border-color:var(--accent);}
+  .mobile-search-btn{
+    width:100%;text-align:left;background:none;border:none;color:var(--muted);
+    font-size:15px;padding:12px 4px;border-bottom:1px solid var(--line);
+  }
+  .auth-nav-btn{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:100px;
+    padding:8px 16px;color:var(--text);font-size:13.5px;font-weight:600;
+  }
+  .auth-nav-btn:hover{border-color:var(--accent);}
+  .hamburger{display:none;background:none;border:none;padding:6px;}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;transition:.25s;}
+  .mobile-menu{
+    display:none;flex-direction:column;gap:2px;
+    background:var(--surface);border-bottom:1px solid var(--line);
+    padding:8px 24px 18px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:12px 4px;border-bottom:1px solid var(--line);color:var(--muted);font-size:15px;}
+  .mobile-menu a:last-child{border-bottom:none;}
+
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .hamburger{display:block;}
+  }
+
+  .hero{
+    position:relative;padding:96px 24px 60px;text-align:center;overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--accent);
+    background:var(--accent-dim);border:1px solid #135e55;padding:6px 14px;border-radius:100px;
+    margin-bottom:26px;
+  }
+  .hero h1{
+    font-size:clamp(34px,6vw,64px);line-height:1.08;margin:0 0 18px;font-weight:700;letter-spacing:-1px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero p.sub{
+    color:var(--muted);font-size:17px;max-width:560px;margin:0 auto 36px;line-height:1.6;
+  }
+  .search-bar{
+    max-width:560px;margin:0 auto;display:flex;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:100px;padding:6px 6px 6px 20px;align-items:center;
+  }
+  .search-bar input{
+    flex:1;background:none;border:none;outline:none;color:var(--text);font-size:15px;padding:10px 0;
+    min-width:0;
+  }
+  .search-bar input::placeholder{color:var(--muted);}
+  .search-bar button{
+    background:var(--accent);color:#04120f;border:none;border-radius:100px;padding:12px 22px;
+    font-weight:600;font-size:14.5px;white-space:nowrap;
+  }
+
+  .route-holder{max-width:900px;margin:56px auto 0;position:relative;height:90px;}
+  .route-holder svg{width:100%;height:100%;}
+  .route-path{
+    fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;
+    stroke-dasharray:6 10;opacity:0.55;
+    animation:dash 22s linear infinite;
+  }
+  @keyframes dash{to{stroke-dashoffset:-320;}}
+  .route-node{fill:var(--bg);stroke:var(--accent);stroke-width:2;}
+  .route-label{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;fill:var(--muted);
+  }
+
+  section{padding:64px 24px;}
+  .section-head{max-width:640px;margin:0 auto 40px;text-align:center;}
+  .section-head .kicker{
+    font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:12px;letter-spacing:1.5px;
+    text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .section-head h2{font-size:clamp(24px,3.5vw,34px);margin:0 0 10px;font-weight:600;}
+  .section-head p{color:var(--muted);font-size:15px;line-height:1.6;margin:0;}
+
+  .grid-explore{
+    max-width:var(--maxw);margin:0 auto;display:grid;
+    grid-template-columns:repeat(4,1fr);gap:14px;
+  }
+  .path-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 18px;transition:.2s;cursor:pointer;
+  }
+  .path-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .path-card .ico{font-size:26px;margin-bottom:12px;}
+  .path-card h3{font-size:15px;margin:0 0 4px;font-weight:600;}
+  .path-card p{font-size:12.5px;color:var(--muted);margin:0;}
+  @media (max-width:860px){.grid-explore{grid-template-columns:repeat(2,1fr);}}
+
+  .wizard{
+    max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:36px 30px;
+  }
+  .wizard-steps{display:flex;gap:8px;margin-bottom:30px;}
+  .wizard-steps .step-dot{
+    flex:1;height:3px;border-radius:3px;background:var(--line);transition:.3s;
+  }
+  .wizard-steps .step-dot.active{background:var(--accent);}
+  .wizard-title{font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;}
+  .wizard-q{font-size:22px;font-weight:600;margin:0 0 24px;font-family:'Space Grotesk',sans-serif;}
+  .option-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .option-grid.two{grid-template-columns:repeat(2,1fr);}
+  .opt{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+    padding:16px 12px;text-align:center;font-size:14px;transition:.15s;
+  }
+  .opt:hover{border-color:var(--accent);}
+  .opt.selected{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);}
+  @media (max-width:640px){.option-grid,.option-grid.two{grid-template-columns:repeat(2,1fr);}}
+  .wizard-nav{display:flex;justify-content:space-between;margin-top:28px;}
+  .btn{
+    border-radius:100px;padding:11px 22px;font-weight:600;font-size:14px;border:1px solid var(--line);
+    background:none;color:var(--text);
+  }
+  .btn.primary{background:var(--accent);color:#04120f;border:none;}
+  .btn:disabled{opacity:.35;pointer-events:none;}
+
+  .roadmap-result{max-width:640px;margin:50px auto 0;display:none;}
+  .roadmap-result.show{display:block;}
+  .roadmap-header{text-align:center;margin-bottom:30px;}
+  .roadmap-header h3{font-size:22px;margin:0 0 6px;}
+  .roadmap-header p{color:var(--muted);font-size:13.5px;margin:0;}
+  .path-track{position:relative;padding-left:34px;}
+  .path-track::before{
+    content:'';position:absolute;left:11px;top:8px;bottom:8px;width:2px;
+    background:linear-gradient(var(--accent),var(--line));
+  }
+  .rnode{position:relative;margin-bottom:8px;}
+  .rnode .dot{
+    position:absolute;left:-34px;top:14px;width:22px;height:22px;border-radius:50%;
+    background:var(--surface-2);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;
+    font-size:10px;color:var(--accent);font-family:'JetBrains Mono',monospace;
+  }
+  .rnode button.nodebtn{
+    width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;
+    transition:.15s;
+  }
+  .rnode button.nodebtn:hover{border-color:var(--accent);}
+  .rnode.done .dot{background:var(--accent);color:#04120f;}
+  .rnode .nname{font-size:14.5px;font-weight:600;}
+  .rnode .ntag{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+  .rnode .chevron{color:var(--muted);font-size:13px;}
+  .fallback-note{
+    text-align:center;color:var(--muted);font-size:14px;background:var(--surface);
+    border:1px dashed var(--line);border-radius:14px;padding:28px;
+  }
+
+  /* SUPER SEARCH */
+  .search-overlay{
+    position:fixed;inset:0;background:rgba(6,9,17,0.85);z-index:300;
+    display:none;flex-direction:column;padding:16px;
+  }
+  .search-overlay.open{display:flex;}
+  .search-overlay-inner{max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column;height:100%;}
+  .search-box{
+    display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:14px 16px;margin-top:8px;
+  }
+  .search-box .ico{color:var(--accent);font-size:16px;}
+  .search-box input{
+    flex:1;background:none;border:none;outline:none;color:var(--text);font-size:16px;min-width:0;
+  }
+  .search-box input::placeholder{color:var(--muted);}
+  .search-box button{background:none;border:none;color:var(--muted);font-size:20px;}
+  .search-results{margin-top:18px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:8px;}
+  .search-cat-label{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);text-transform:uppercase;
+    letter-spacing:1px;margin:14px 4px 4px;
+  }
+  .search-cat-label:first-child{margin-top:0;}
+  .search-result-item{
+    display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;padding:13px 16px;transition:.15s;text-align:left;width:100%;
+  }
+  .search-result-item:hover{border-color:var(--accent);}
+  .search-result-item .sr-ico{font-size:17px;flex-shrink:0;}
+  .search-result-item .sr-title{font-size:14.5px;font-weight:600;}
+  .search-result-item .sr-sub{font-size:12px;color:var(--muted);}
+  .search-empty{text-align:center;color:var(--muted);font-size:14px;padding:40px 20px;}
+  .search-hint{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px;}
+
+  /* COURSES */
+  .course-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:820px;margin:0 auto 40px;}
+  .course-chip{
+    background:var(--surface);border:1px solid var(--line);border-radius:100px;
+    padding:9px 16px;font-size:13.5px;color:var(--muted);
+  }
+  .course-chip:hover, .course-chip.active{border-color:var(--accent);color:var(--accent);}
+  .course-search{
+    max-width:520px;margin:0 auto 36px;display:flex;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:100px;padding:6px 6px 6px 20px;align-items:center;
+  }
+  .course-search input{
+    flex:1;background:none;border:none;outline:none;color:var(--text);font-size:14.5px;padding:9px 0;min-width:0;
+  }
+  .course-search input::placeholder{color:var(--muted);}
+  .course-search button{
+    background:var(--accent);color:#04120f;border:none;border-radius:100px;padding:10px 18px;
+    font-weight:600;font-size:13.5px;white-space:nowrap;
+  }
+  .course-result{max-width:720px;margin:0 auto;}
+  .course-result-head{text-align:center;margin-bottom:26px;}
+  .course-result-head h3{font-size:22px;margin:0 0 4px;}
+  .course-result-head span{color:var(--muted);font-size:13px;font-family:'JetBrains Mono',monospace;}
+  .course-cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+  @media (max-width:640px){.course-cat-grid{grid-template-columns:1fr;}}
+  .course-cat-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;
+  }
+  .course-cat-card .cc-label{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);text-transform:uppercase;
+    letter-spacing:1px;margin-bottom:8px;display:block;
+  }
+  .course-cat-card a{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-size:14.5px;font-weight:600;color:var(--text);
+  }
+  .course-cat-card a:hover{color:var(--accent);}
+  .course-cat-card .cc-type{
+    font-size:10.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-weight:400;
+    white-space:nowrap;background:var(--surface-2);padding:2px 8px;border-radius:100px;
+  }
+  .course-empty{text-align:center;color:var(--muted);font-size:14px;padding:20px;}
+
+  /* PROJECTS */
+  .filter-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;margin:0 auto 14px;}
+  .filter-chip{
+    background:var(--surface);border:1px solid var(--line);border-radius:100px;
+    padding:8px 15px;font-size:13px;color:var(--muted);
+  }
+  .filter-chip:hover{border-color:var(--accent);}
+  .filter-chip.active{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);}
+  .filter-label{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase;
+    letter-spacing:1px;text-align:center;margin:18px 0 8px;
+  }
+  .filter-label:first-child{margin-top:0;}
+  .project-grid{
+    max-width:var(--maxw);margin:30px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  }
+  @media (max-width:900px){.project-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:600px){.project-grid{grid-template-columns:1fr;}}
+  .project-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;
+    cursor:pointer;transition:.2s;text-align:left;width:100%;
+  }
+  .project-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .project-card .pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;gap:8px;}
+  .project-card h3{font-size:15.5px;margin:0;font-weight:600;}
+  .project-card .pc-level{
+    font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;border-radius:100px;white-space:nowrap;
+    background:var(--surface-2);color:var(--accent);border:1px solid var(--line);
+  }
+  .project-card p{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5;}
+  .project-card .pc-tech{display:flex;flex-wrap:wrap;gap:6px;}
+  .project-card .pc-tech span{
+    font-size:10.5px;color:var(--muted);background:var(--surface-2);padding:3px 8px;border-radius:100px;
+  }
+  .project-empty{text-align:center;color:var(--muted);font-size:14px;padding:40px 20px;grid-column:1/-1;}
+
+  /* QUIZ CARDS (What Should I Build / I'm Confused) */
+  .quiz-card{
+    max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:34px 28px;
+  }
+  .quiz-q{font-size:14px;font-weight:600;margin:0 0 12px;color:var(--text);}
+  .quiz-block{margin-bottom:26px;}
+  .quiz-block:last-of-type{margin-bottom:0;}
+  .quiz-chip-row{display:flex;flex-wrap:wrap;gap:9px;}
+  .quiz-chip{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:100px;
+    padding:9px 16px;font-size:13.5px;color:var(--text);
+  }
+  .quiz-chip:hover{border-color:var(--accent);}
+  .quiz-chip.selected{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);}
+  .quiz-result{
+    max-width:680px;margin:26px auto 0;background:var(--accent-dim);border:1px solid #135e55;
+    border-radius:18px;padding:26px;text-align:center;display:none;
+  }
+  .quiz-result.show{display:block;}
+  .quiz-result .qr-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;}
+  .quiz-result h3{font-size:22px;margin:8px 0;}
+  .quiz-result p{color:#cfe9e4;font-size:14px;line-height:1.6;margin:0 0 18px;}
+  .quiz-result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .confused-toggle-wrap{text-align:center;}
+  .confused-toggle-wrap .btn{padding:13px 26px;}
+
+  /* ADMIN (hidden — only shown via #admin URL hash) */
+  #admin{display:none;}
+  #admin.visible{display:block;}
+  .admin-tabs{display:flex;gap:8px;max-width:300px;margin:0 auto 30px;background:var(--surface-2);border-radius:100px;padding:4px;}
+  .admin-tab{flex:1;text-align:center;padding:9px;border-radius:100px;font-size:13px;font-weight:600;color:var(--muted);background:none;border:none;}
+  .admin-tab.active{background:var(--accent);color:#04120f;}
+  .admin-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:760px){.admin-grid{grid-template-columns:1fr;}}
+  .admin-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;}
+  .admin-card h4{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 16px;font-family:'JetBrains Mono',monospace;}
+  .admin-field{margin-bottom:12px;}
+  .admin-field label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px;}
+  .admin-field input, .admin-field textarea, .admin-select{
+    width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;
+    padding:9px 12px;color:var(--text);font-size:13px;outline:none;font-family:inherit;
+  }
+  .admin-field input:focus, .admin-field textarea:focus{border-color:var(--accent);}
+  .admin-list{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto;}
+  .admin-list-item{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:12.5px;
+  }
+  .admin-list-item button{background:none;border:none;color:var(--danger);font-size:12px;font-weight:600;}
+  .admin-export{
+    width:100%;background:#070b14;border:1px solid var(--line);border-radius:10px;padding:14px;
+    color:#8bffef;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.6;resize:vertical;
+  }
+
+  /* AUTH */
+  .auth-overlay{
+    position:fixed;inset:0;background:rgba(6,9,17,0.85);z-index:310;
+    display:none;align-items:center;justify-content:center;padding:16px;
+  }
+  .auth-overlay.open{display:flex;}
+  .auth-card{
+    max-width:420px;width:100%;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:30px 26px;max-height:88vh;overflow-y:auto;
+  }
+  .auth-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .auth-top h3{font-size:20px;margin:0;}
+  .auth-tabs{display:flex;gap:8px;background:var(--surface-2);border-radius:100px;padding:4px;margin-bottom:22px;}
+  .auth-tab{flex:1;text-align:center;padding:9px;border-radius:100px;font-size:13.5px;font-weight:600;color:var(--muted);background:none;border:none;}
+  .auth-tab.active{background:var(--accent);color:#04120f;}
+  .auth-field{margin-bottom:14px;}
+  .auth-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.5px;}
+  .auth-field input{
+    width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+    padding:11px 14px;color:var(--text);font-size:14px;outline:none;
+  }
+  .auth-field input:focus{border-color:var(--accent);}
+  .auth-chip-row{display:flex;flex-wrap:wrap;gap:7px;}
+  .auth-note{font-size:12px;color:var(--muted);text-align:center;margin-top:16px;line-height:1.5;}
+  .auth-submit{width:100%;justify-content:center;margin-top:6px;}
+
+  /* DASHBOARD */
+  .dash-guest{
+    max-width:480px;margin:0 auto;text-align:center;background:var(--surface);
+    border:1px dashed var(--line);border-radius:18px;padding:40px 26px;
+  }
+  .dash-guest p{color:var(--muted);font-size:14px;margin:0 0 20px;}
+  .dash-grid{max-width:900px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+  @media (max-width:760px){.dash-grid{grid-template-columns:1fr;}}
+  .dash-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;}
+  .dash-card h4{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 16px;font-family:'JetBrains Mono',monospace;}
+  .dash-welcome{font-size:22px;font-weight:600;margin:0 0 4px;}
+  .dash-sub{color:var(--muted);font-size:13.5px;margin:0 0 24px;}
+  .dash-progress-row{margin-bottom:16px;}
+  .dash-progress-row:last-child{margin-bottom:0;}
+  .dash-progress-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+  .dash-progress-bar{height:8px;background:var(--surface-2);border-radius:100px;overflow:hidden;}
+  .dash-progress-fill{height:100%;background:var(--accent);border-radius:100px;transition:.3s;}
+  .dash-list{display:flex;flex-direction:column;gap:8px;}
+  .dash-list-item{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:13px;
+  }
+  .dash-list-item button{background:none;border:none;color:var(--muted);font-size:13px;}
+  .dash-list-item button:hover{color:var(--danger);}
+  .dash-empty{color:var(--muted);font-size:13px;}
+  .dash-stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .dash-stat:last-child{border-bottom:none;}
+  .dash-stat b{color:var(--accent);}
+  .dash-logout{margin-top:6px;}
+  .bookmark-btn{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:100px;
+    width:30px;height:30px;font-size:13px;color:var(--muted);flex-shrink:0;
+  }
+  .bookmark-btn.saved{border-color:var(--accent);color:var(--accent);}
+  .session-note{
+    text-align:center;color:var(--muted);font-size:12px;margin:16px auto 0;max-width:480px;line-height:1.5;
+  }
+
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(6,9,17,0.72);z-index:200;
+    display:none;align-items:flex-end;justify-content:center;
+  }
+  .modal-backdrop.open{display:flex;}
+  @media (min-width:700px){.modal-backdrop{align-items:center;}}
+  .modal{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px 20px 0 0;
+    max-width:560px;width:100%;max-height:85vh;overflow-y:auto;padding:28px 26px 36px;
+  }
+  @media (min-width:700px){.modal{border-radius:20px;}}
+  .modal-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
+  .modal-top h3{font-size:22px;margin:0;}
+  .modal-close{background:var(--surface-2);border:1px solid var(--line);border-radius:50%;width:32px;height:32px;color:var(--muted);font-size:16px;}
+  .modal-tag{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:11.5px;margin-bottom:18px;display:block;}
+  .modal-sec{margin-bottom:18px;}
+  .modal-sec h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:0 0 8px;}
+  .modal-sec p, .modal-sec ul{margin:0;font-size:14.5px;line-height:1.65;color:#cfd6e6;}
+  .modal-sec ul{padding-left:18px;}
+  .modal-sec ul li{margin-bottom:4px;}
+  .modal-actions{display:flex;gap:10px;margin-top:22px;}
+
+  .teaser-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .teaser-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;}
+  .teaser-card .badge{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--amber);
+    background:rgba(255,180,84,0.1);border:1px solid rgba(255,180,84,0.3);
+    padding:3px 9px;border-radius:100px;display:inline-block;margin-bottom:14px;
+  }
+  .teaser-card h3{margin:0 0 6px;font-size:16.5px;}
+  .teaser-card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6;}
+  @media (max-width:860px){.teaser-grid{grid-template-columns:1fr;}}
+
+  footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;color:var(--muted);font-size:13px;}
+  footer .brand{justify-content:center;margin-bottom:10px;color:var(--text);}
+
+  .mikasa-fab{
+    position:fixed;bottom:22px;right:22px;z-index:150;
+    background:linear-gradient(135deg,var(--accent),#00a89a);
+    color:#04120f;border:none;border-radius:100px;
+    padding:14px 20px 14px 16px;display:flex;align-items:center;gap:9px;
+    font-weight:700;font-size:14px;box-shadow:0 8px 26px rgba(0,217,192,0.35);
+  }
+  .mikasa-fab .spark{font-size:17px;}
+  .mikasa-panel{
+    position:fixed;bottom:0;right:0;z-index:160;width:100%;max-width:380px;
+    height:min(560px,88vh);background:var(--surface);border:1px solid var(--line);
+    border-radius:18px 18px 0 0;display:none;flex-direction:column;
+    box-shadow:0 -10px 40px rgba(0,0,0,0.5);
+  }
+  @media (min-width:500px){.mikasa-panel{right:22px;bottom:22px;border-radius:18px;}}
+  .mikasa-panel.open{display:flex;}
+  .mikasa-head{
+    padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;
+  }
+  .mikasa-head .who{display:flex;align-items:center;gap:10px;}
+  .mikasa-head .avatar{
+    width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#00a89a);
+    display:flex;align-items:center;justify-content:center;font-size:15px;color:#04120f;font-weight:700;
+  }
+  .mikasa-head .name{font-weight:600;font-size:14.5px;}
+  .mikasa-head .status{font-size:11px;color:var(--accent);font-family:'JetBrains Mono',monospace;}
+  .mikasa-close{background:none;border:none;color:var(--muted);font-size:18px;}
+  .mikasa-body{flex:1;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px;}
+  .msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:14px;line-height:1.5;}
+  .msg.bot{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px;}
+  .msg.user{background:var(--accent);color:#04120f;align-self:flex-end;border-bottom-right-radius:4px;font-weight:500;}
+  .mikasa-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 12px;}
+  .chip{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:100px;
+    padding:6px 12px;font-size:12px;color:var(--muted);
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent);}
+  .mikasa-input{display:flex;gap:8px;padding:14px 16px;border-top:1px solid var(--line);}
+  .mikasa-input input{
+    flex:1;background:var(--surface-2);border:1px solid var(--line);border-radius:100px;
+    padding:11px 16px;color:var(--text);outline:none;font-size:14px;min-width:0;
+  }
+  .mikasa-input button{
+    background:var(--accent);color:#04120f;border:none;border-radius:100px;width:40px;height:40px;
+    font-size:16px;flex-shrink:0;
+  }
+
+  a:focus-visible, button:focus-visible, .opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  @media (prefers-reduced-motion:reduce){
+    .route-path{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+
+<div class="contours"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>DANIVERSOXX</div>
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#roadmap">Roadmaps</a>
+      <a href="#projects">Projects</a>
+      <a href="#explore">Explore</a>
+      <button class="search-trigger" id="searchTrigger" aria-label="Search">🔍</button>
+      <a href="#admin" id="adminNavLink" style="display:none;color:var(--amber);font-size:13.5px;font-weight:600;">Admin</a>
+      <button class="auth-nav-btn" id="authNavBtn">Login</button>
+      <a href="#" class="cta" id="mikasaNavBtn">Ask Mikasa</a>
+    </nav>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <button class="mobile-search-btn" id="mobileSearchBtn">🔍 Search</button>
+    <a href="#courses">Courses</a>
+    <a href="#roadmap">Roadmaps</a>
+    <a href="#projects">Projects</a>
+    <a href="#explore">Explore</a>
+    <button class="mobile-search-btn" id="authMobileBtn">👤 Login / Dashboard</button>
+    <a href="#admin" id="adminMobileLink" style="display:none;color:var(--amber);">🛠️ Admin Panel</a>
+    <a href="#next">Coming Up</a>
+    <a href="#" id="mikasaMobileBtn">Ask Mikasa 🤖</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <span class="eyebrow">● Version 1 — Home · UI · Roadmaps</span>
+  <h1>Tell us what you want<br>to <span class="accent">become.</span></h1>
+  <p class="sub">DANIVERSOXX tells you what to learn, where to learn it, what to build, and what to do next — B.Tech, BCA, MCA, or Diploma, any course.</p>
+  <div class="search-bar">
+    <input type="text" id="heroSearch" placeholder="Python, AI/ML, Web Dev, Cybersecurity...">
+    <button id="heroSearchBtn">Find My Roadmap</button>
+  </div>
+
+  <div class="route-holder" aria-hidden="true">
+    <svg viewBox="0 0 900 90" preserveAspectRatio="none">
+      <path class="route-path" d="M10,60 C150,10 250,90 400,45 S650,10 890,55"></path>
+      <circle class="route-node" cx="10" cy="60" r="5"></circle>
+      <circle class="route-node" cx="400" cy="45" r="5"></circle>
+      <circle class="route-node" cx="890" cy="55" r="5"></circle>
+      <text class="route-label" x="0" y="80">START</text>
+      <text class="route-label" x="372" y="30">PROJECTS</text>
+      <text class="route-label" x="835" y="40">JOB-READY</text>
+    </svg>
+  </div>
+</section>
+
+<section id="dashboard">
+  <div class="section-head">
+    <span class="kicker">My Dashboard</span>
+    <h2>Your progress, saved items, and goals</h2>
+  </div>
+  <div id="dashboardContent"></div>
+</section>
+
+<section id="admin" style="display:none;">
+  <div class="section-head">
+    <span class="kicker">Admin Panel</span>
+    <h2>Manage users & content</h2>
+    <p>See who has signed up, and add new courses or projects — live for everyone immediately.</p>
+  </div>
+
+  <div class="dash-card" style="max-width:900px;margin:0 auto 24px;">
+    <h4>Registered Users (<span id="admUserCount">0</span>)</h4>
+    <div class="dash-list" id="admUserList"><span class="dash-empty">Loading...</span></div>
+  </div>
+
+  <div class="quiz-card" style="margin-bottom:24px;">
+    <h4 style="margin:0 0 16px;font-size:15px;">➕ Add a Course</h4>
+    <form id="adminCourseForm">
+      <div class="auth-field"><label>Topic name</label><input type="text" id="acTopic" required placeholder="e.g. Rust Programming"></div>
+      <div class="auth-field"><label>Best for beginners — name</label><input type="text" id="acBeginnerName" placeholder="Resource name"></div>
+      <div class="auth-field"><label>Best for beginners — URL</label><input type="text" id="acBeginnerUrl" placeholder="https://..."></div>
+      <div class="auth-field"><label>Best practical — name</label><input type="text" id="acPracticalName" placeholder="Resource name"></div>
+      <div class="auth-field"><label>Best practical — URL</label><input type="text" id="acPracticalUrl" placeholder="https://..."></div>
+      <div class="auth-field"><label>Best complete — name</label><input type="text" id="acCompleteName" placeholder="Resource name"></div>
+      <div class="auth-field"><label>Best complete — URL</label><input type="text" id="acCompleteUrl" placeholder="https://..."></div>
+      <div class="auth-field"><label>Best project-based — name</label><input type="text" id="acProjectName" placeholder="Resource name"></div>
+      <div class="auth-field"><label>Best project-based — URL</label><input type="text" id="acProjectUrl" placeholder="https://..."></div>
+      <div class="auth-field"><label>Best advanced — name</label><input type="text" id="acAdvancedName" placeholder="Resource name"></div>
+      <div class="auth-field"><label>Best advanced — URL</label><input type="text" id="acAdvancedUrl" placeholder="https://..."></div>
+      <button type="submit" class="btn primary auth-submit">Add Course</button>
+    </form>
+  </div>
+
+  <div class="quiz-card">
+    <h4 style="margin:0 0 8px;font-size:15px;">➕ Add a Project</h4>
+    <p style="color:var(--muted);font-size:12.5px;margin:0 0 14px;">Paste a project object as JSON. Fields: id, title, category, level, tech[], idea, skills[], features[], resources[], howItWorks[], steps[], testing[], deployment, githubStructure[], readme[], future[].</p>
+    <form id="adminProjectForm">
+      <div class="auth-field">
+        <textarea id="apJson" rows="10" style="width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12.5px;" placeholder='{"id":"my-project","title":"My Project","category":"Web Developer","level":"Beginner","tech":["JavaScript"],"idea":"...","skills":["..."],"features":["..."],"resources":["—"],"howItWorks":["..."],"steps":["..."],"testing":["..."],"deployment":"...","githubStructure":["..."],"readme":["..."],"future":["..."]}'></textarea>
+      </div>
+      <button type="submit" class="btn primary auth-submit">Add Project</button>
+    </form>
+  </div>
+
+  <div id="adminFeedback" style="max-width:680px;margin:16px auto 0;text-align:center;font-size:13px;color:var(--accent);"></div>
+</section>
+
+<section id="explore">
+  <div class="section-head">
+    <span class="kicker">Explore your path</span>
+    <h2>Where should you start?</h2>
+    <p>The most popular paths students choose.</p>
+  </div>
+  <div class="grid-explore" id="exploreGrid"></div>
+</section>
+
+<section id="courses">
+  <div class="section-head">
+    <span class="kicker">Courses</span>
+    <h2>Find the best resource for any topic</h2>
+    <p>Search any skill and get the best beginner, practical, complete, project-based, and advanced resource.</p>
+  </div>
+
+  <div class="course-search">
+    <input type="text" id="courseSearchInput" placeholder="Python, JavaScript, Machine Learning, Git...">
+    <button id="courseSearchBtn">Search</button>
+  </div>
+
+  <div class="course-chips" id="courseChips"></div>
+
+  <div class="course-result" id="courseResult"></div>
+</section>
+
+<section id="confused">
+  <div class="section-head">
+    <span class="kicker">Still deciding?</span>
+    <h2>I'm Confused — Help Me Choose</h2>
+    <p>Answer 3 quick questions and we'll suggest a path to start with.</p>
+  </div>
+
+  <div class="confused-toggle-wrap" id="confusedToggleWrap">
+    <button class="btn primary" id="confusedStartBtn">I'm Confused — Help Me Choose</button>
+  </div>
+
+  <div class="quiz-card" id="confusedQuiz" style="display:none;">
+    <div class="quiz-block">
+      <p class="quiz-q">What do you enjoy? (pick any that apply)</p>
+      <div class="quiz-chip-row" id="confusedInterests"></div>
+    </div>
+    <div class="quiz-block">
+      <p class="quiz-q">What is your current level?</p>
+      <div class="quiz-chip-row" id="confusedLevel"></div>
+    </div>
+    <div class="quiz-block">
+      <p class="quiz-q">What is your goal?</p>
+      <div class="quiz-chip-row" id="confusedPurpose"></div>
+    </div>
+    <div class="wizard-nav" style="margin-top:8px;">
+      <span></span>
+      <button class="btn primary" id="confusedSubmitBtn" disabled>Show My Recommendation</button>
+    </div>
+  </div>
+
+  <div class="quiz-result" id="confusedResult"></div>
+</section>
+
+<section id="roadmap">
+  <div class="section-head">
+    <span class="kicker">Roadmap Generator</span>
+    <h2>Build your personal roadmap</h2>
+    <p>3 simple steps — select your education, branch, and goal.</p>
+  </div>
+
+  <div class="wizard" id="wizard">
+    <div class="wizard-steps">
+      <div class="step-dot active" data-dot="1"></div>
+      <div class="step-dot" data-dot="2"></div>
+      <div class="step-dot" data-dot="3"></div>
+    </div>
+
+    <div class="wizard-step" data-step="1">
+      <span class="wizard-title">Step 1 of 3</span>
+      <h3 class="wizard-q">Which course are you pursuing?</h3>
+      <div class="option-grid two" id="eduOptions"></div>
+    </div>
+
+    <div class="wizard-step" data-step="2" style="display:none;">
+      <span class="wizard-title">Step 2 of 3</span>
+      <h3 class="wizard-q">What's your branch?</h3>
+      <div class="option-grid two" id="branchOptions"></div>
+    </div>
+
+    <div class="wizard-step" data-step="3" style="display:none;">
+      <span class="wizard-title">Step 3 of 3</span>
+      <h3 class="wizard-q">What's your goal?</h3>
+      <div class="option-grid two" id="goalOptions"></div>
+    </div>
+
+    <div class="wizard-nav">
+      <button class="btn" id="backBtn" disabled>Back</button>
+      <button class="btn primary" id="nextBtn" disabled>Next</button>
+    </div>
+  </div>
+
+  <div class="roadmap-result" id="roadmapResult"></div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <span class="kicker">Projects</span>
+    <h2>Browse project ideas</h2>
+    <p>Filter by category and level to find a project to build next.</p>
+  </div>
+
+  <div class="filter-label">Category</div>
+  <div class="filter-row" id="projectCategoryFilter"></div>
+  <div class="filter-label">Level</div>
+  <div class="filter-row" id="projectLevelFilter"></div>
+
+  <div class="project-grid" id="projectGrid"></div>
+</section>
+
+<section id="build">
+  <div class="section-head">
+    <span class="kicker">What Should I Build?</span>
+    <h2>Get a personalized project suggestion</h2>
+    <p>Tell us your skill, level, interest, and time — we'll recommend a project.</p>
+  </div>
+
+  <div class="quiz-card">
+    <div class="quiz-block">
+      <p class="quiz-q">My skill</p>
+      <div class="quiz-chip-row" id="buildSkill"></div>
+    </div>
+    <div class="quiz-block">
+      <p class="quiz-q">My level</p>
+      <div class="quiz-chip-row" id="buildLevel"></div>
+    </div>
+    <div class="quiz-block">
+      <p class="quiz-q">My interest</p>
+      <div class="quiz-chip-row" id="buildInterest"></div>
+    </div>
+    <div class="quiz-block">
+      <p class="quiz-q">Time available</p>
+      <div class="quiz-chip-row" id="buildTime"></div>
+    </div>
+    <div class="wizard-nav" style="margin-top:8px;">
+      <span></span>
+      <button class="btn primary" id="buildSubmitBtn" disabled>Recommend Projects</button>
+    </div>
+  </div>
+
+  <div class="project-grid" id="buildResultGrid" style="margin-top:34px;"></div>
+</section>
+
+<section id="next">
+  <div class="section-head">
+    <span class="kicker">Staged build</span>
+    <h2>What's coming next</h2>
+    <p>Home, Roadmaps, Courses, Super Search, Projects, and Mikasa are live. The rest will roll out step by step — so everything stays solid.</p>
+  </div>
+  <div class="teaser-grid">
+    <div class="teaser-card">
+      <span class="badge">Next up</span>
+      <h3>👤 Login + Dashboard</h3>
+      <p>Student profiles, saved items, and a personal dashboard (with Supabase).</p>
+    </div>
+    <div class="teaser-card">
+      <span class="badge">Next up</span>
+      <h3>📊 Permanent Progress Tracking</h3>
+      <p>Roadmap progress and bookmarks that persist across visits, not just the session.</p>
+    </div>
+    <div class="teaser-card">
+      <span class="badge">Later</span>
+      <h3>🤖 Full Mikasa</h3>
+      <p>Mikasa will connect to a live backend so answers and progress stay in sync everywhere.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><span class="dot"></span>DANIVERSOXX</div>
+  <div>Learn • Build • Explore • Grow</div>
+</footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay-inner">
+    <div class="search-box">
+      <span class="ico">🔍</span>
+      <input type="text" id="globalSearchInput" placeholder="Search roadmaps, courses, topics...">
+      <button id="searchCloseBtn">✕</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <div class="search-hint">Try "Python", "AI/ML Engineer", "Git", or "Figma"</div>
+    </div>
+  </div>
+</div>
+
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-card">
+    <div class="auth-top">
+      <h3 id="authTitle">Welcome to DANIVERSOXX</h3>
+      <button class="modal-close" id="authCloseBtn">✕</button>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="authTabSignup">Sign Up</button>
+      <button class="auth-tab" id="authTabLogin">Login</button>
+    </div>
+
+    <form id="signupForm">
+      <div class="auth-field"><label>Name</label><input type="text" id="suName" required></div>
+      <div class="auth-field"><label>Email</label><input type="email" id="suEmail" required></div>
+      <div class="auth-field"><label>Password</label><input type="password" id="suPassword" required minlength="4"></div>
+      <div class="auth-field"><label>Branch</label>
+        <div class="auth-chip-row" id="suBranch"></div>
+      </div>
+      <div class="auth-field"><label>Graduation Year</label><input type="number" id="suGradYear" placeholder="2027" min="2024" max="2032"></div>
+      <div class="auth-field"><label>Interests</label>
+        <div class="auth-chip-row" id="suInterests"></div>
+      </div>
+      <div class="auth-field"><label>Goal</label>
+        <div class="auth-chip-row" id="suGoal"></div>
+      </div>
+      <button type="submit" class="btn primary auth-submit">Create Account</button>
+    </form>
+
+    <form id="loginForm" style="display:none;">
+      <div class="auth-field"><label>Email</label><input type="email" id="liEmail" required></div>
+      <div class="auth-field"><label>Password</label><input type="password" id="liPassword" required></div>
+      <button type="submit" class="btn primary auth-submit">Log In</button>
+    </form>
+
+    <p class="auth-note" id="authNote">This is a static demo — your account and progress are kept only for this browser session and won't be saved after you close the tab. Permanent accounts will work once a backend is connected in a future version.</p>
+  </div>
+</div>
+
+<button class="mikasa-fab" id="mikasaFab"><span class="spark">✦</span> Mikasa</button>
+<div class="mikasa-panel" id="mikasaPanel">
+  <div class="mikasa-head">
+    <div class="who">
+      <div class="avatar">M</div>
+      <div>
+        <div class="name">Mikasa</div>
+        <div class="status">● online</div>
+      </div>
+    </div>
+    <button class="mikasa-close" id="mikasaCloseBtn">✕</button>
+  </div>
+  <div class="mikasa-body" id="mikasaBody"></div>
+  <div class="mikasa-chips" id="mikasaChips"></div>
+  <div class="mikasa-input">
+    <input type="text" id="mikasaInput" placeholder="Type your question...">
+    <button id="mikasaSendBtn">➤</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   BACKEND CONFIG — fill these in with your own Supabase project
+   1. Create a free project at https://supabase.com
+   2. Run supabase-setup.sql (included alongside this file) in
+      Supabase → SQL Editor, after replacing the placeholder admin
+      email inside it with your own
+   3. Project Settings → API → copy "Project URL" and "anon public" key
+   4. Paste them below between the quotes
+   5. Set ADMIN_EMAILS to the same email you used in supabase-setup.sql
+   Until you fill these in, the site runs in demo mode (session-only,
+   same as before) so nothing breaks.
+   ============================================================ */
+const SUPABASE_URL = 'https://paelmbjojjeglyxoomby.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_IPWjuZA8_IY9PsLB-OjjXQ__6EUATRZ';
+const ADMIN_EMAILS = ['aowgent@gmail.com'];
+
+let supabaseClient = null;
+let backendReady = false;
+if(SUPABASE_URL !== 'YOUR_SUPABASE_URL' && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY' && window.supabase){
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  backendReady = true;
+}
+
+const EXPLORE = [
+  {ico:'🧠',name:'AI / ML',desc:'Models, data, intelligence'},
+  {ico:'🌐',name:'Web Development',desc:'Frontend + backend'},
+  {ico:'📊',name:'Data Science',desc:'Numbers into insight'},
+  {ico:'🔐',name:'Cybersecurity',desc:'Defend the systems'},
+  {ico:'📱',name:'App Development',desc:'Android · iOS'},
+  {ico:'☁️',name:'Cloud',desc:'Scale without limits'},
+  {ico:'🎨',name:'UI / UX',desc:'Design that works'},
+  {ico:'🕹️',name:'Game Development',desc:'Build playable worlds'},
+];
+
+const EDUCATIONS = ['B.Tech'];
+const BRANCHES = ['AI/ML','CSE'];
+const GOALS = ['AI/ML Engineer','Web Developer','Data Scientist','Software Developer','Android Developer','Cybersecurity','Cloud Engineer','UI/UX Designer'];
+
+const ROADMAPS = {
+  'AI/ML Engineer': {
+    tagline: 'From programming to portfolio — the full path.',
+    steps: [
+      {name:'Programming Foundations', tag:'01', why:'The foundation for everything else — nothing else works without this.',
+       prereq:'None — this is where you start.',
+       learn:['Variables, loops, conditionals','Functions and logic building','Basic problem solving'],
+       resources:['freeCodeCamp — Programming basics','CS50 (Harvard, free on edX)'],
+       practice:['HackerRank — Basics track'],
+       projects:['Simple calculator','Number guessing game'],
+       next:'Move on to Python — the main language for AI/ML.'},
+      {name:'Python', tag:'02', why:'The default language of the AI/ML industry — libraries, community, everything is Python-first.',
+       prereq:'Programming basics.',
+       learn:['Data types, OOP basics','File handling','Virtual environments, pip'],
+       resources:['Python official docs (docs.python.org)','CS50P — Harvard'],
+       practice:['LeetCode — Easy Python problems'],
+       projects:['To-do list CLI app','Weather fetcher using an API'],
+       next:'Learn Git & GitHub — version control is essential.'},
+      {name:'Git & GitHub', tag:'03', why:'No professional work happens without version control and collaboration.',
+       prereq:'Basic terminal comfort.',
+       learn:['git init, add, commit, push','Branching and merging','Pull requests'],
+       resources:['GitHub Docs — Get started','Git official book (free online)'],
+       practice:['Create your first repo and push to it'],
+       projects:['Build a GitHub profile README'],
+       next:'Move toward Mathematics — this is where ML\'s foundation comes from.'},
+      {name:'Mathematics for ML', tag:'04', why:'Linear algebra, probability, calculus — this is what runs inside every ML model.',
+       prereq:'Class 12 level maths.',
+       learn:['Linear algebra (vectors, matrices)','Probability & statistics basics','Calculus intuition (gradients)'],
+       resources:['Khan Academy — Linear Algebra','3Blue1Brown — Essence of Linear Algebra (YouTube)'],
+       practice:['Khan Academy practice sets'],
+       projects:['—'],
+       next:'Start numerical computing with NumPy.'},
+      {name:'NumPy', tag:'05', why:'Fast numerical operations — every ML library runs on NumPy underneath.',
+       prereq:'Python + basic maths.',
+       learn:['Arrays, broadcasting','Vectorized operations','Indexing & slicing'],
+       resources:['NumPy official quickstart docs'],
+       practice:['Kaggle Learn — Python & NumPy'],
+       projects:['Matrix operations mini-tool'],
+       next:'Learn Pandas — how to handle real-world data.'},
+      {name:'Pandas', tag:'06', why:'Real-world data is messy — Pandas is for cleaning and analyzing it.',
+       prereq:'NumPy basics.',
+       learn:['DataFrames, Series','Cleaning missing data','Groupby, merge, filter'],
+       resources:['Pandas official docs — 10 minutes to pandas'],
+       practice:['Kaggle — Pandas micro-course'],
+       projects:['CSV dataset explorer and cleaner'],
+       next:'Learn Data Visualization to present your analysis.'},
+      {name:'Data Visualization', tag:'07', why:'Explaining data is just as important as analyzing it.',
+       prereq:'Pandas.',
+       learn:['Matplotlib basics','Seaborn for statistical plots','Choosing the right chart'],
+       resources:['Matplotlib official tutorials','Seaborn official gallery'],
+       practice:['Build charts on Kaggle datasets'],
+       projects:['COVID/sales dataset dashboard (static)'],
+       next:'Now the real Machine Learning begins.'},
+      {name:'Machine Learning', tag:'08', why:'This is the core skill this entire path was built for.',
+       prereq:'Python, NumPy, Pandas, basic maths.',
+       learn:['Supervised vs unsupervised learning','Regression, classification','Scikit-learn workflow'],
+       resources:['Andrew Ng — Machine Learning Specialization (Coursera, audit free)','Scikit-learn official docs'],
+       practice:['Kaggle — Titanic competition'],
+       projects:['House price predictor','Spam classifier'],
+       next:'Deep Learning — the world of neural networks.'},
+      {name:'Deep Learning', tag:'09', why:'Modern AI (vision, language, generative models) is built on neural networks.',
+       prereq:'Machine Learning basics.',
+       learn:['Neural network fundamentals','TensorFlow or PyTorch basics','CNNs, RNNs intuition'],
+       resources:['deeplearning.ai — Deep Learning Specialization','PyTorch official tutorials'],
+       practice:['Kaggle — Digit Recognizer (MNIST)'],
+       projects:['Image classifier','Simple chatbot using a pretrained model'],
+       next:'Now work on your own Projects.'},
+      {name:'Projects', tag:'10', why:'Projects are your proof — for both your resume and interviews.',
+       prereq:'ML + DL basics.',
+       learn:['End-to-end project structuring','Dataset selection','Model evaluation'],
+       resources:['Kaggle — Datasets section'],
+       practice:['Build 2-3 complete projects'],
+       projects:['Portfolio-ready ML project with README'],
+       next:'Explore Advanced Topics based on your interests.'},
+      {name:'Advanced Topics', tag:'11', why:'Specialization is what sets you apart from other candidates.',
+       prereq:'Deep Learning + Projects.',
+       learn:['NLP or Computer Vision (choose one)','Model deployment basics','MLOps intro'],
+       resources:['Hugging Face — official course (NLP)','OpenCV official docs (Vision)'],
+       practice:['Go deep on one specialization'],
+       projects:['Specialized project (e.g. sentiment analyzer)'],
+       next:'Build a Portfolio — showcase everything in one place.'},
+      {name:'Portfolio', tag:'12', why:'Recruiters look at your projects, not just your resume.',
+       prereq:'At least 3 completed projects.',
+       learn:['GitHub profile polishing','Project READMEs','Simple portfolio website'],
+       resources:['GitHub Pages (free hosting)'],
+       practice:['Organize all your projects in one place'],
+       projects:['Personal portfolio site'],
+       next:'Move toward Internship / Job preparation.'},
+      {name:'Internship / Job Prep', tag:'13', why:'You now have both skills and proof — just the process is left to learn.',
+       prereq:'Portfolio ready.',
+       learn:['Resume building','Mock interviews','DSA basics for interviews'],
+       resources:['LeetCode — Interview prep track'],
+       practice:['Mock interviews with peers'],
+       projects:['—'],
+       next:'Start applying. All the best!'},
+    ]
+  },
+  'Web Developer': {
+    tagline: 'From HTML to full-stack deployment.',
+    steps: [
+      {name:'HTML & CSS', tag:'01', why:'The structure and look of the web — everything starts here.',
+       prereq:'None.',
+       learn:['Semantic HTML','Flexbox & Grid','Responsive design basics'],
+       resources:['MDN Web Docs — HTML/CSS','freeCodeCamp — Responsive Web Design'],
+       practice:['Frontend Mentor — beginner challenges'],
+       projects:['Personal landing page'],
+       next:'Use JavaScript to make the page interactive.'},
+      {name:'JavaScript', tag:'02', why:'The behavior of the web — without JS a page stays static.',
+       prereq:'HTML & CSS.',
+       learn:['DOM manipulation','Events, functions, ES6+','Fetch API basics'],
+       resources:['MDN — JavaScript Guide','javascript.info'],
+       practice:['JS30 (30 day challenge)'],
+       projects:['Interactive to-do app'],
+       next:'Learn Git & GitHub.'},
+      {name:'Git & GitHub', tag:'03', why:'Essential for team projects and version control.',
+       prereq:'Basic terminal.',
+       learn:['Commits, branches, PRs'],
+       resources:['GitHub Docs — Get started'],
+       practice:['Create your own repo'],
+       projects:['—'],
+       next:'Choose a frontend framework.'},
+      {name:'React', tag:'04', why:'Industry-standard frontend library — components, state, all of it.',
+       prereq:'Solid JavaScript.',
+       learn:['Components, props, state','Hooks (useState, useEffect)','Routing basics'],
+       resources:['React official docs (react.dev)'],
+       practice:['React official tutorial project'],
+       projects:['Weather app', 'Movie search app'],
+       next:'Learn the backend — starting with Node.js.'},
+      {name:'Node.js & Express', tag:'05', why:'Server-side JavaScript — essential for becoming full-stack.',
+       prereq:'JavaScript.',
+       learn:['REST APIs','Express routing','Middleware basics'],
+       resources:['Node.js official docs','Express official guide'],
+       practice:['Build a simple API'],
+       projects:['Notes app API'],
+       next:'Understand databases.'},
+      {name:'Databases', tag:'06', why:'For storing data — you should know the basics of both SQL and NoSQL.',
+       prereq:'Backend basics.',
+       learn:['SQL basics (PostgreSQL/MySQL)','MongoDB basics'],
+       resources:['PostgreSQL official tutorial','MongoDB official docs'],
+       practice:['Design a sample database'],
+       projects:['—'],
+       next:'Put it all together — build a full-stack project.'},
+      {name:'Full-Stack Projects', tag:'07', why:'Now you have frontend + backend + database — all of it.',
+       prereq:'React + Node + Database.',
+       learn:['Connecting frontend to backend','Authentication basics','Deployment'],
+       resources:['Vercel & Render — official deployment docs'],
+       practice:['Build an end-to-end project'],
+       projects:['Full-stack blog or e-commerce app'],
+       next:'Portfolio and job prep.'},
+      {name:'Portfolio & Job Prep', tag:'08', why:'You need proof to show recruiters.',
+       prereq:'2-3 full-stack projects.',
+       learn:['Portfolio site','Resume','Interview basics'],
+       resources:['GitHub Pages / Vercel — free hosting'],
+       practice:['Mock interviews'],
+       projects:['Personal portfolio'],
+       next:'Start applying!'},
+    ]
+  },
+  'Data Scientist': {
+    tagline: 'From data basics to business-ready insights.',
+    steps: [
+      {name:'Python Basics', tag:'01', why:'Data science tooling is Python-first — pandas, scikit-learn, and most ML libraries.',
+       prereq:'None — this is where you start.',
+       learn:['Variables, loops, functions','Data types','Basic file handling'],
+       resources:['CS50P — Harvard','Python official docs'],
+       practice:['HackerRank — Basics track'],
+       projects:['Simple calculator','File organizer script'],
+       next:'Learn Statistics & Probability — the mathematical backbone of data science.'},
+      {name:'Statistics & Probability', tag:'02', why:'Every data science conclusion rests on statistical reasoning.',
+       prereq:'Basic Python.',
+       learn:['Descriptive statistics','Probability distributions','Hypothesis testing basics'],
+       resources:['Khan Academy — Statistics & Probability'],
+       practice:['Khan Academy practice sets'],
+       projects:['—'],
+       next:'Learn SQL to query real data.'},
+      {name:'SQL', tag:'03', why:'Most company data lives in databases — SQL is how you get it out.',
+       prereq:'None.',
+       learn:['SELECT, WHERE, JOIN','GROUP BY, aggregations','Subqueries'],
+       resources:['Mode SQL Tutorial (free)','W3Schools SQL'],
+       practice:['LeetCode — SQL problems'],
+       projects:['Query a sample sales database'],
+       next:'Learn NumPy & Pandas for data manipulation.'},
+      {name:'NumPy & Pandas', tag:'04', why:'The core toolkit for cleaning and transforming data in Python.',
+       prereq:'Python + basic stats.',
+       learn:['Arrays and vectorized ops','DataFrames, Series','Cleaning and merging data'],
+       resources:['NumPy quickstart docs','Pandas — 10 minutes to pandas'],
+       practice:['Kaggle Learn — Pandas'],
+       projects:['CSV dataset cleaner'],
+       next:'Learn Data Visualization to communicate findings.'},
+      {name:'Data Visualization', tag:'05', why:'Insights are only useful if you can explain them clearly.',
+       prereq:'Pandas.',
+       learn:['Matplotlib basics','Seaborn for statistical plots','Choosing the right chart'],
+       resources:['Matplotlib tutorials','Seaborn gallery'],
+       practice:['Build charts on Kaggle datasets'],
+       projects:['Sales/COVID dataset dashboard'],
+       next:'Learn Machine Learning basics.'},
+      {name:'Machine Learning Basics', tag:'06', why:'Predictive modeling is a core data science skill.',
+       prereq:'Python, Pandas, stats basics.',
+       learn:['Regression, classification','Train/test split, evaluation metrics','Scikit-learn workflow'],
+       resources:['Andrew Ng — ML Specialization (audit free)','Scikit-learn docs'],
+       practice:['Kaggle — Titanic competition'],
+       projects:['House price predictor'],
+       next:'Learn Data Storytelling & Business Acumen.'},
+      {name:'Data Storytelling & Business Acumen', tag:'07', why:'Companies hire data scientists to drive decisions, not just build models.',
+       prereq:'ML basics.',
+       learn:['Framing a business problem as a data problem','Presenting insights to non-technical audiences','Basic dashboarding tools'],
+       resources:['Storytelling with Data (concepts, free articles)'],
+       practice:['Present a project\'s findings to a peer'],
+       projects:['—'],
+       next:'Work on end-to-end Projects.'},
+      {name:'Projects', tag:'08', why:'Projects prove you can go from raw data to insight.',
+       prereq:'ML + visualization + SQL.',
+       learn:['End-to-end project structuring','Dataset sourcing','Model evaluation & communication'],
+       resources:['Kaggle — Datasets section'],
+       practice:['Build 2-3 complete projects'],
+       projects:['Portfolio-ready data science project with README'],
+       next:'Build a Portfolio.'},
+      {name:'Portfolio', tag:'09', why:'Recruiters want to see your process, not just your resume.',
+       prereq:'At least 3 completed projects.',
+       learn:['GitHub profile polishing','Project READMEs','Simple portfolio website'],
+       resources:['GitHub Pages (free hosting)'],
+       practice:['Organize all your projects in one place'],
+       projects:['Personal portfolio site'],
+       next:'Move toward Internship / Job Prep.'},
+      {name:'Internship / Job Prep', tag:'10', why:'Skills and proof are ready — now the process.',
+       prereq:'Portfolio ready.',
+       learn:['Resume building','Mock interviews','SQL + stats interview questions'],
+       resources:['LeetCode — SQL track','StrataScratch (practice case studies)'],
+       practice:['Mock interviews with peers'],
+       projects:['—'],
+       next:'Start applying. All the best!'},
+    ]
+  },
+  'Software Developer': {
+    tagline: 'From fundamentals to system design — the classic SDE path.',
+    steps: [
+      {name:'Programming Fundamentals', tag:'01', why:'Every software role starts with strong programming basics.',
+       prereq:'None — this is where you start.',
+       learn:['Variables, loops, conditionals','Functions','Basic problem solving'],
+       resources:['CS50 (Harvard, free on edX)'],
+       practice:['HackerRank — Basics track'],
+       projects:['Simple calculator','Number guessing game'],
+       next:'Choose a core language (Java, C++, or Python) and go deep.'},
+      {name:'Core Language (Java/C++/Python)', tag:'02', why:'Depth in one language matters more than breadth early on.',
+       prereq:'Programming fundamentals.',
+       learn:['OOP concepts','Standard library usage','Memory basics (if C++)'],
+       resources:['Official language documentation'],
+       practice:['LeetCode — Easy problems in your chosen language'],
+       projects:['Command-line tool'],
+       next:'Learn Data Structures & Algorithms.'},
+      {name:'Data Structures & Algorithms', tag:'03', why:'DSA is the core skill tested in every SDE interview.',
+       prereq:'Solid core language.',
+       learn:['Arrays, linked lists, stacks, queues','Trees, graphs','Sorting, searching, recursion'],
+       resources:['NeetCode roadmap (free)','GeeksforGeeks — DSA basics'],
+       practice:['LeetCode — Easy to Medium'],
+       projects:['—'],
+       next:'Learn Git & GitHub.'},
+      {name:'Git & GitHub', tag:'04', why:'Version control is non-negotiable in any dev team.',
+       prereq:'Basic terminal comfort.',
+       learn:['Commits, branches, merging','Pull requests'],
+       resources:['GitHub Docs — Get started'],
+       practice:['Create and push a repo'],
+       projects:['—'],
+       next:'Learn Database Basics.'},
+      {name:'Database Basics', tag:'05', why:'Almost every application needs to store and query data.',
+       prereq:'Core language.',
+       learn:['SQL basics','Database design (normalization)'],
+       resources:['PostgreSQL official tutorial'],
+       practice:['Design a sample schema'],
+       projects:['—'],
+       next:'Learn Operating Systems & Networking basics.'},
+      {name:'OS & Networking Basics', tag:'06', why:'Understanding how systems work under the hood makes you a stronger engineer.',
+       prereq:'Programming basics.',
+       learn:['Processes & threads','Memory management basics','HTTP & networking fundamentals'],
+       resources:['OSTEP — free online OS textbook'],
+       practice:['—'],
+       projects:['—'],
+       next:'Work on Projects to apply everything.'},
+      {name:'Projects', tag:'07', why:'Projects show you can build real, working software.',
+       prereq:'DSA + Databases + core language.',
+       learn:['Structuring a codebase','Testing basics','Debugging'],
+       resources:['—'],
+       practice:['Build 2-3 complete projects'],
+       projects:['CLI tool, REST API, or small application'],
+       next:'Learn System Design basics.'},
+      {name:'System Design Basics', tag:'08', why:'Even junior interviews increasingly touch on basic system design.',
+       prereq:'Projects + databases.',
+       learn:['Scalability basics','Load balancing, caching concepts','Designing a simple system (e.g. URL shortener)'],
+       resources:['System Design Primer (free, GitHub)'],
+       practice:['Design 1-2 simple systems on paper'],
+       projects:['—'],
+       next:'Build a Portfolio.'},
+      {name:'Portfolio', tag:'09', why:'Recruiters want to see working code, not just a resume.',
+       prereq:'At least 2-3 completed projects.',
+       learn:['GitHub profile polishing','Project READMEs'],
+       resources:['GitHub Pages (free hosting)'],
+       practice:['Organize all your projects in one place'],
+       projects:['Personal portfolio site'],
+       next:'Move toward Internship / Job Prep.'},
+      {name:'Internship / Job Prep', tag:'10', why:'Skills and proof are ready — now the interview process.',
+       prereq:'Portfolio ready.',
+       learn:['Resume building','Mock interviews','DSA interview practice'],
+       resources:['LeetCode — Interview prep track'],
+       practice:['Mock interviews with peers'],
+       projects:['—'],
+       next:'Start applying. All the best!'},
+    ]
+  },
+  'Android Developer': {
+    tagline: 'From Kotlin basics to a published app.',
+    steps: [
+      {name:'Programming Foundations', tag:'01', why:'The foundation before touching any Android-specific tools.',
+       prereq:'None — this is where you start.',
+       learn:['Variables, loops, conditionals','Functions','Basic problem solving'],
+       resources:['CS50 (Harvard, free on edX)'],
+       practice:['HackerRank — Basics track'],
+       projects:['Simple calculator'],
+       next:'Learn Kotlin — the official language for Android.'},
+      {name:'Kotlin', tag:'02', why:'Kotlin is Google\'s recommended language for Android development.',
+       prereq:'Programming fundamentals.',
+       learn:['Kotlin syntax & null safety','OOP in Kotlin','Coroutines basics'],
+       resources:['Kotlin official docs'],
+       practice:['Kotlin Koans (official exercises)'],
+       projects:['Command-line mini app in Kotlin'],
+       next:'Learn Git & GitHub.'},
+      {name:'Git & GitHub', tag:'03', why:'Version control is essential for any real project.',
+       prereq:'Basic terminal comfort.',
+       learn:['Commits, branches, merging'],
+       resources:['GitHub Docs — Get started'],
+       practice:['Create and push a repo'],
+       projects:['—'],
+       next:'Set up Android Studio and learn the basics.'},
+      {name:'Android Studio & App Basics', tag:'04', why:'Android Studio is the official IDE — you\'ll live here.',
+       prereq:'Kotlin.',
+       learn:['Project structure','Activities & lifecycle','XML layouts basics'],
+       resources:['Android Developers official docs'],
+       practice:['Build a "Hello World" app'],
+       projects:['Simple counter app'],
+       next:'Learn Android UI with Jetpack Compose.'},
+      {name:'Jetpack Compose', tag:'05', why:'Compose is the modern, official way to build Android UIs.',
+       prereq:'Android basics.',
+       learn:['Composable functions','State management','Layouts (Column, Row, Box)'],
+       resources:['Android Developers — Jetpack Compose docs'],
+       practice:['Compose official codelabs'],
+       projects:['To-do list app'],
+       next:'Learn networking with APIs.'},
+      {name:'APIs & Networking', tag:'06', why:'Real apps talk to servers — this is how.',
+       prereq:'Jetpack Compose basics.',
+       learn:['REST APIs','Retrofit library','JSON parsing'],
+       resources:['Retrofit official docs'],
+       practice:['Connect an app to a public API'],
+       projects:['Weather app'],
+       next:'Learn local storage with Room DB.'},
+      {name:'Local Storage (Room DB)', tag:'07', why:'Apps need to save data on the device too, not just online.',
+       prereq:'APIs & Networking.',
+       learn:['Room database basics','CRUD operations','Data persistence patterns'],
+       resources:['Android Developers — Room docs'],
+       practice:['—'],
+       projects:['Notes app with offline storage'],
+       next:'Work on complete Projects.'},
+      {name:'Projects', tag:'08', why:'Projects are your proof of being able to ship a real app.',
+       prereq:'Compose + APIs + Room.',
+       learn:['Combining UI, networking, and storage','App architecture basics (MVVM)'],
+       resources:['Android Developers — App architecture guide'],
+       practice:['Build 2 complete apps'],
+       projects:['Portfolio-ready Android app'],
+       next:'Learn how to publish to the Play Store.'},
+      {name:'Publishing to Play Store', tag:'09', why:'A published app is a strong portfolio piece and real proof of skill.',
+       prereq:'A complete, tested app.',
+       learn:['App signing','Play Console basics','Store listing essentials'],
+       resources:['Android Developers — Publish your app'],
+       practice:['—'],
+       projects:['Publish one app (even a simple one)'],
+       next:'Build a Portfolio.'},
+      {name:'Portfolio & Job Prep', tag:'10', why:'Show recruiters your published apps and code.',
+       prereq:'At least 1-2 apps built or published.',
+       learn:['GitHub profile polishing','Resume','Interview basics'],
+       resources:['GitHub Pages (free hosting)'],
+       practice:['Mock interviews'],
+       projects:['Personal portfolio site'],
+       next:'Start applying!'},
+    ]
+  },
+  'Cybersecurity': {
+    tagline: 'From networking basics to ethical hacking fundamentals.',
+    steps: [
+      {name:'Networking Basics', tag:'01', why:'You can\'t secure what you don\'t understand — networking is the foundation.',
+       prereq:'None — this is where you start.',
+       learn:['OSI model, TCP/IP','IP addressing, DNS, HTTP/HTTPS'],
+       resources:['Professor Messer — Networking (free YouTube)'],
+       practice:['—'],
+       projects:['—'],
+       next:'Learn Linux — the OS of choice in security work.'},
+      {name:'Linux Fundamentals', tag:'02', why:'Most security tools and servers run on Linux.',
+       prereq:'Networking basics.',
+       learn:['Command line basics','File permissions','Shell scripting basics'],
+       resources:['OverTheWire — Bandit (free wargame)'],
+       practice:['OverTheWire — Bandit levels'],
+       projects:['—'],
+       next:'Learn scripting with Python.'},
+      {name:'Python / Scripting', tag:'03', why:'Automating tasks and writing simple tools is a core security skill.',
+       prereq:'Linux basics.',
+       learn:['Python basics','Working with files and networks in Python'],
+       resources:['Python official docs'],
+       practice:['LeetCode — Easy Python problems'],
+       projects:['Simple port scanner script'],
+       next:'Learn Security Fundamentals.'},
+      {name:'Security Fundamentals', tag:'04', why:'Core concepts (CIA triad, threat modeling) underlie everything in the field.',
+       prereq:'Networking + Linux.',
+       learn:['CIA triad (Confidentiality, Integrity, Availability)','Common attack types','Risk & threat modeling basics'],
+       resources:['Cybrary — free introductory courses'],
+       practice:['—'],
+       projects:['—'],
+       next:'Learn Web Application Security.'},
+      {name:'Web Application Security', tag:'05', why:'Most real-world attacks target web applications.',
+       prereq:'Security fundamentals.',
+       learn:['OWASP Top 10','SQL injection, XSS basics','Secure coding basics'],
+       resources:['OWASP official Top 10 documentation'],
+       practice:['PortSwigger Web Security Academy (free)'],
+       projects:['—'],
+       next:'Learn Ethical Hacking tools and techniques.'},
+      {name:'Ethical Hacking Basics', tag:'06', why:'Understanding attacker techniques is how you learn to defend against them.',
+       prereq:'Web app security basics.',
+       learn:['Reconnaissance','Scanning tools (Nmap)','Packet analysis (Wireshark)'],
+       resources:['Nmap official docs','Wireshark official docs'],
+       practice:['TryHackMe — beginner rooms'],
+       projects:['—'],
+       next:'Learn Cryptography basics.'},
+      {name:'Cryptography Basics', tag:'07', why:'Encryption underlies secure communication and data protection.',
+       prereq:'Security fundamentals.',
+       learn:['Symmetric vs asymmetric encryption','Hashing basics','HTTPS/TLS overview'],
+       resources:['Khan Academy — Cryptography (intro)'],
+       practice:['CryptoHack (free platform)'],
+       projects:['—'],
+       next:'Practice with hands-on labs and CTFs.'},
+      {name:'Hands-on Practice (CTFs & Labs)', tag:'08', why:'Security is a hands-on skill — theory alone isn\'t enough.',
+       prereq:'Ethical hacking + cryptography basics.',
+       learn:['CTF (Capture the Flag) basics','Applying tools in real scenarios'],
+       resources:['TryHackMe, Hack The Box (free tiers)'],
+       practice:['Complete several beginner CTF rooms'],
+       projects:['Write-ups of solved challenges'],
+       next:'Explore certifications relevant to your path.'},
+      {name:'Certifications Overview', tag:'09', why:'Certifications validate your knowledge for recruiters, especially early in your career.',
+       prereq:'Solid fundamentals + hands-on practice.',
+       learn:['CompTIA Security+ overview','Entry-level cert landscape'],
+       resources:['CompTIA official site (for syllabus reference)'],
+       practice:['—'],
+       projects:['—'],
+       next:'Build a Portfolio and prepare for jobs.'},
+      {name:'Portfolio & Job Prep', tag:'10', why:'Recruiters want to see documented, hands-on proof of your skills.',
+       prereq:'CTF write-ups + fundamentals.',
+       learn:['Documenting CTF write-ups','Resume for security roles','Interview basics'],
+       resources:['GitHub Pages (free hosting)'],
+       practice:['Mock interviews'],
+       projects:['Personal portfolio with write-ups'],
+       next:'Start applying. All the best!'},
+    ]
+  },
+  'Cloud Engineer': {
+    tagline: 'From Linux basics to deploying and managing cloud infrastructure.',
+    steps: [
+      {name:'Linux & Networking Basics', tag:'01', why:'Cloud servers run on Linux, and networking is core to cloud architecture.',
+       prereq:'None — this is where you start.',
+       learn:['Linux command line','Basic networking (IP, DNS, ports)'],
+       resources:['Professor Messer — Networking (free YouTube)'],
+       practice:['OverTheWire — Bandit'],
+       projects:['—'],
+       next:'Learn scripting with Python or Bash.'},
+      {name:'Scripting (Python/Bash)', tag:'02', why:'Automation is central to cloud engineering work.',
+       prereq:'Linux basics.',
+       learn:['Python or Bash basics','Automating simple tasks'],
+       resources:['Python official docs'],
+       practice:['LeetCode — Easy problems'],
+       projects:['Simple automation script'],
+       next:'Learn Git & GitHub.'},
+      {name:'Git & GitHub', tag:'03', why:'Version control is essential for infrastructure code too.',
+       prereq:'Basic terminal comfort.',
+       learn:['Commits, branches, merging'],
+       resources:['GitHub Docs — Get started'],
+       practice:['Create and push a repo'],
+       projects:['—'],
+       next:'Learn Cloud Fundamentals.'},
+      {name:'Cloud Fundamentals', tag:'04', why:'Understanding core cloud concepts before diving into any one provider.',
+       prereq:'Networking basics.',
+       learn:['IaaS, PaaS, SaaS','Regions & availability zones','Shared responsibility model'],
+       resources:['AWS Cloud Practitioner Essentials (free)'],
+       practice:['—'],
+       projects:['—'],
+       next:'Learn Core Cloud Services on one provider.'},
+      {name:'Core Cloud Services', tag:'05', why:'Compute, storage, and networking are the building blocks of any cloud app.',
+       prereq:'Cloud fundamentals.',
+       learn:['Compute (EC2/VMs)','Storage (S3/Blob)','VPC/networking basics'],
+       resources:['AWS/Azure/GCP official free-tier docs'],
+       practice:['Deploy a simple VM on a free tier'],
+       projects:['Host a static website on cloud storage'],
+       next:'Learn Infrastructure as Code.'},
+      {name:'Infrastructure as Code (Terraform)', tag:'06', why:'Managing infrastructure through code is now the industry standard.',
+       prereq:'Core cloud services.',
+       learn:['Terraform basics','Writing and applying configs'],
+       resources:['Terraform official documentation (learn.hashicorp.com)'],
+       practice:['—'],
+       projects:['Provision a simple VM using Terraform'],
+       next:'Learn Containers with Docker.'},
+      {name:'Containers & Docker', tag:'07', why:'Containers are how modern applications get packaged and deployed.',
+       prereq:'Core cloud services.',
+       learn:['Docker basics','Building and running containers','Dockerfile basics'],
+       resources:['Docker official documentation'],
+       practice:['Docker official getting-started tutorial'],
+       projects:['Containerize a simple app'],
+       next:'Learn CI/CD basics.'},
+      {name:'CI/CD Basics', tag:'08', why:'Automated deployment pipelines are core to cloud engineering workflows.',
+       prereq:'Docker + Git.',
+       learn:['CI/CD concepts','GitHub Actions basics'],
+       resources:['GitHub Actions official documentation'],
+       practice:['Set up a simple pipeline for a repo'],
+       projects:['—'],
+       next:'Learn Monitoring & Security basics in the cloud.'},
+      {name:'Monitoring & Security', tag:'09', why:'Keeping systems observable and secure is a core cloud engineering responsibility.',
+       prereq:'CI/CD + core services.',
+       learn:['Logging & monitoring basics','IAM & access control basics'],
+       resources:['AWS/Azure/GCP official security docs'],
+       practice:['—'],
+       projects:['—'],
+       next:'Work on Projects to bring it all together.'},
+      {name:'Projects & Certification', tag:'10', why:'Projects and certifications together prove real, applied cloud skills.',
+       prereq:'All prior steps.',
+       learn:['End-to-end deployment project','Overview of entry-level certs (AWS CCP, Azure Fundamentals)'],
+       resources:['AWS/Azure official certification pages'],
+       practice:['Build 1-2 complete deployment projects'],
+       projects:['Deploy a full app with CI/CD on the cloud'],
+       next:'Build a Portfolio and prepare for jobs. Start applying!'},
+    ]
+  },
+  'UI/UX Designer': {
+    tagline: 'From design fundamentals to a job-ready portfolio.',
+    steps: [
+      {name:'Design Fundamentals', tag:'01', why:'Color, typography, and layout principles are the foundation of all good design.',
+       prereq:'None — this is where you start.',
+       learn:['Color theory basics','Typography basics','Layout & spacing principles'],
+       resources:['Refactoring UI (concepts, free articles available)'],
+       practice:['—'],
+       projects:['Redesign a simple existing screen'],
+       next:'Learn User Research basics.'},
+      {name:'User Research Basics', tag:'02', why:'Good design starts with understanding real user needs.',
+       prereq:'Design fundamentals.',
+       learn:['User interviews','Personas','Basic usability heuristics'],
+       resources:['Nielsen Norman Group — free articles'],
+       practice:['—'],
+       projects:['Create a persona for a sample product'],
+       next:'Learn Wireframing.'},
+      {name:'Wireframing', tag:'03', why:'Wireframes let you plan structure before visual design.',
+       prereq:'User research basics.',
+       learn:['Low-fidelity wireframing','Information architecture basics'],
+       resources:['Figma official wireframing tutorials'],
+       practice:['—'],
+       projects:['Wireframe a simple app screen'],
+       next:'Learn Figma — the industry-standard design tool.'},
+      {name:'Figma', tag:'04', why:'Figma is the most widely used tool in the UI/UX industry today.',
+       prereq:'Wireframing basics.',
+       learn:['Figma interface & tools','Components & auto layout','Basic design systems'],
+       resources:['Figma official "Figma for Beginners" course (free)'],
+       practice:['Figma official tutorials'],
+       projects:['High-fidelity screen design'],
+       next:'Learn Prototyping.'},
+      {name:'Prototyping', tag:'05', why:'Prototypes let you test interactions before development.',
+       prereq:'Figma basics.',
+       learn:['Interactive prototyping in Figma','Micro-interactions basics'],
+       resources:['Figma official prototyping docs'],
+       practice:['—'],
+       projects:['Interactive prototype of an app flow'],
+       next:'Learn Usability Testing.'},
+      {name:'Usability Testing', tag:'06', why:'Testing with real users reveals what actually works.',
+       prereq:'Prototyping.',
+       learn:['Planning a usability test','Gathering and applying feedback'],
+       resources:['Nielsen Norman Group — usability testing basics (free)'],
+       practice:['Run a test with 3-5 people on your prototype'],
+       projects:['—'],
+       next:'Learn Design Systems.'},
+      {name:'Design Systems', tag:'07', why:'Design systems keep large products consistent and scalable.',
+       prereq:'Figma + prototyping.',
+       learn:['Components & variants','Design tokens basics','Consistency principles'],
+       resources:['Material Design official guidelines (free)'],
+       practice:['—'],
+       projects:['Build a small design system/component library'],
+       next:'Work on complete Portfolio Projects.'},
+      {name:'Portfolio Projects', tag:'08', why:'Case studies are how UI/UX designers prove their thinking process.',
+       prereq:'All prior steps.',
+       learn:['Structuring a case study','Presenting design decisions'],
+       resources:['—'],
+       practice:['Build 2-3 complete case studies'],
+       projects:['Portfolio-ready case study project'],
+       next:'Build your Portfolio website.'},
+      {name:'Portfolio', tag:'09', why:'A polished portfolio is essential to land design roles.',
+       prereq:'At least 2-3 case studies.',
+       learn:['Portfolio website basics','Presenting work clearly'],
+       resources:['Behance / Dribbble (free to showcase work)'],
+       practice:['—'],
+       projects:['Personal portfolio site'],
+       next:'Move toward Internship / Job Prep.'},
+      {name:'Internship / Job Prep', tag:'10', why:'Skills and proof are ready — now the interview process.',
+       prereq:'Portfolio ready.',
+       learn:['Resume for design roles','Mock interviews','Presenting case studies confidently'],
+       resources:['—'],
+       practice:['Mock interviews with peers'],
+       projects:['—'],
+       next:'Start applying. All the best!'},
+    ]
+  }
+};
+
+const COURSES = {
+  'Python': { results: {
+    beginner:{name:'CS50P — Harvard (edX)', type:'Free Course', url:'https://cs50.harvard.edu/python/'},
+    practical:{name:'freeCodeCamp — Python for Everybody', type:'YouTube', url:'https://www.youtube.com/results?search_query=freeCodeCamp+python+full+course'},
+    complete:{name:'Python official documentation', type:'Official Docs', url:'https://docs.python.org/3/'},
+    projectBased:{name:'freeCodeCamp — Python Projects', type:'YouTube', url:'https://www.youtube.com/results?search_query=freeCodeCamp+python+projects+for+beginners'},
+    advanced:{name:'Real Python — advanced tutorials', type:'Free Course', url:'https://realpython.com/'},
+  }},
+  'JavaScript': { results: {
+    beginner:{name:'MDN — JavaScript First Steps', type:'Official Docs', url:'https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps'},
+    practical:{name:'javascript.info — The Modern JS Tutorial', type:'Free Course', url:'https://javascript.info/'},
+    complete:{name:'freeCodeCamp — JavaScript Algorithms and Data Structures', type:'Free Course', url:'https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/'},
+    projectBased:{name:'JS30 — 30 Day Vanilla JS Challenge', type:'Free Course', url:'https://javascript30.com/'},
+    advanced:{name:'MDN — JavaScript Guide (advanced topics)', type:'Official Docs', url:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide'},
+  }},
+  'HTML & CSS': { results: {
+    beginner:{name:'MDN — Learn HTML', type:'Official Docs', url:'https://developer.mozilla.org/en-US/docs/Learn/HTML'},
+    practical:{name:'freeCodeCamp — Responsive Web Design', type:'Free Course', url:'https://www.freecodecamp.org/learn/2022/responsive-web-design/'},
+    complete:{name:'MDN — Learn CSS', type:'Official Docs', url:'https://developer.mozilla.org/en-US/docs/Learn/CSS'},
+    projectBased:{name:'Frontend Mentor — beginner challenges', type:'Free Course', url:'https://www.frontendmentor.io/challenges?difficulty=newbie'},
+    advanced:{name:'CSS-Tricks — Flexbox & Grid guides', type:'Official Docs', url:'https://css-tricks.com/snippets/css/a-guide-to-flexbox/'},
+  }},
+  'Git & GitHub': { results: {
+    beginner:{name:'GitHub Docs — Get started', type:'Official Docs', url:'https://docs.github.com/en/get-started'},
+    practical:{name:'Git official book (Pro Git, free)', type:'Free Course', url:'https://git-scm.com/book/en/v2'},
+    complete:{name:'Git official documentation', type:'Official Docs', url:'https://git-scm.com/doc'},
+    projectBased:{name:'GitHub Skills — interactive courses', type:'Free Course', url:'https://skills.github.com/'},
+    advanced:{name:'GitHub Docs — Branching strategies', type:'Official Docs', url:'https://docs.github.com/en/pull-requests'},
+  }},
+  'SQL': { results: {
+    beginner:{name:'W3Schools — SQL Tutorial', type:'Free Course', url:'https://www.w3schools.com/sql/'},
+    practical:{name:'Mode — SQL Tutorial', type:'Free Course', url:'https://mode.com/sql-tutorial/'},
+    complete:{name:'PostgreSQL official tutorial', type:'Official Docs', url:'https://www.postgresql.org/docs/current/tutorial.html'},
+    projectBased:{name:'LeetCode — SQL problems', type:'Free Course', url:'https://leetcode.com/problemset/database/'},
+    advanced:{name:'Use The Index, Luke — SQL performance', type:'Free Course', url:'https://use-the-index-luke.com/'},
+  }},
+  'Data Structures & Algorithms': { results: {
+    beginner:{name:'GeeksforGeeks — DSA basics', type:'Free Course', url:'https://www.geeksforgeeks.org/data-structures/'},
+    practical:{name:'NeetCode — structured DSA roadmap', type:'Free Course', url:'https://neetcode.io/roadmap'},
+    complete:{name:'CS50 — Harvard (edX)', type:'Free Course', url:'https://cs50.harvard.edu/x/'},
+    projectBased:{name:'LeetCode — practice problems', type:'Free Course', url:'https://leetcode.com/problemset/'},
+    advanced:{name:'MIT OpenCourseWare — Algorithms', type:'Free Course', url:'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/'},
+  }},
+  'Machine Learning': { results: {
+    beginner:{name:'Kaggle Learn — Intro to Machine Learning', type:'Free Course', url:'https://www.kaggle.com/learn/intro-to-machine-learning'},
+    practical:{name:'Scikit-learn official documentation', type:'Official Docs', url:'https://scikit-learn.org/stable/'},
+    complete:{name:'Andrew Ng — Machine Learning Specialization (audit free)', type:'Free Course', url:'https://www.coursera.org/specializations/machine-learning-introduction'},
+    projectBased:{name:'Kaggle — Competitions (e.g. Titanic)', type:'Free Course', url:'https://www.kaggle.com/competitions'},
+    advanced:{name:'deeplearning.ai — Deep Learning Specialization', type:'Free Course', url:'https://www.deeplearning.ai/courses/deep-learning-specialization/'},
+  }},
+  'NumPy & Pandas': { results: {
+    beginner:{name:'Kaggle Learn — Pandas', type:'Free Course', url:'https://www.kaggle.com/learn/pandas'},
+    practical:{name:'Pandas — 10 minutes to pandas', type:'Official Docs', url:'https://pandas.pydata.org/docs/user_guide/10min.html'},
+    complete:{name:'NumPy official documentation', type:'Official Docs', url:'https://numpy.org/doc/stable/'},
+    projectBased:{name:'Kaggle — Datasets to practice on', type:'Free Course', url:'https://www.kaggle.com/datasets'},
+    advanced:{name:'Pandas official user guide (advanced)', type:'Official Docs', url:'https://pandas.pydata.org/docs/user_guide/index.html'},
+  }},
+  'React': { results: {
+    beginner:{name:'React official — Quick Start', type:'Official Docs', url:'https://react.dev/learn'},
+    practical:{name:'React official — Tutorial project', type:'Official Docs', url:'https://react.dev/learn/tutorial-tic-tac-toe'},
+    complete:{name:'React official documentation', type:'Official Docs', url:'https://react.dev/reference/react'},
+    projectBased:{name:'freeCodeCamp — React projects', type:'YouTube', url:'https://www.youtube.com/results?search_query=freeCodeCamp+react+projects'},
+    advanced:{name:'React official — Advanced Guides', type:'Official Docs', url:'https://react.dev/learn/thinking-in-react'},
+  }},
+  'Node.js & Express': { results: {
+    beginner:{name:'Node.js official — Getting Started', type:'Official Docs', url:'https://nodejs.org/en/learn/getting-started/introduction-to-nodejs'},
+    practical:{name:'Express official — Guide', type:'Official Docs', url:'https://expressjs.com/en/guide/routing.html'},
+    complete:{name:'Node.js official documentation', type:'Official Docs', url:'https://nodejs.org/docs/latest/api/'},
+    projectBased:{name:'freeCodeCamp — Node/Express projects', type:'YouTube', url:'https://www.youtube.com/results?search_query=freeCodeCamp+node+express+project'},
+    advanced:{name:'Express official — Production best practices', type:'Official Docs', url:'https://expressjs.com/en/advanced/best-practice-performance.html'},
+  }},
+  'Kotlin / Android': { results: {
+    beginner:{name:'Kotlin official docs — Basics', type:'Official Docs', url:'https://kotlinlang.org/docs/basic-syntax.html'},
+    practical:{name:'Kotlin Koans — official exercises', type:'Free Course', url:'https://play.kotlinlang.org/koans'},
+    complete:{name:'Android Developers — official docs', type:'Official Docs', url:'https://developer.android.com/docs'},
+    projectBased:{name:'Android Developers — Compose codelabs', type:'Free Course', url:'https://developer.android.com/courses/jetpack-compose/course'},
+    advanced:{name:'Android Developers — App architecture guide', type:'Official Docs', url:'https://developer.android.com/topic/architecture'},
+  }},
+  'Cybersecurity Basics': { results: {
+    beginner:{name:'Professor Messer — Networking basics', type:'YouTube', url:'https://www.youtube.com/results?search_query=professor+messer+networking+basics'},
+    practical:{name:'TryHackMe — beginner rooms', type:'Free Course', url:'https://tryhackme.com/'},
+    complete:{name:'OWASP — Top 10 documentation', type:'Official Docs', url:'https://owasp.org/www-project-top-ten/'},
+    projectBased:{name:'PortSwigger Web Security Academy', type:'Free Course', url:'https://portswigger.net/web-security'},
+    advanced:{name:'Hack The Box — practice labs', type:'Free Course', url:'https://www.hackthebox.com/'},
+  }},
+  'Cloud Computing (AWS)': { results: {
+    beginner:{name:'AWS — Cloud Practitioner Essentials', type:'Free Course', url:'https://aws.amazon.com/training/learn-about/cloud-practitioner/'},
+    practical:{name:'AWS official documentation', type:'Official Docs', url:'https://docs.aws.amazon.com/'},
+    complete:{name:'AWS Free Tier — hands-on', type:'Official Docs', url:'https://aws.amazon.com/free/'},
+    projectBased:{name:'Terraform official — Learn', type:'Official Docs', url:'https://developer.hashicorp.com/terraform/tutorials'},
+    advanced:{name:'AWS — Well-Architected Framework', type:'Official Docs', url:'https://aws.amazon.com/architecture/well-architected/'},
+  }},
+  'UI/UX Design (Figma)': { results: {
+    beginner:{name:'Figma — Figma for Beginners (official)', type:'Free Course', url:'https://www.figma.com/resources/learn-design/'},
+    practical:{name:'Figma official — Prototyping basics', type:'Official Docs', url:'https://help.figma.com/hc/en-us/categories/360002051613-Prototyping'},
+    complete:{name:'Nielsen Norman Group — free UX articles', type:'Free Course', url:'https://www.nngroup.com/articles/'},
+    projectBased:{name:'Figma Community — practice files', type:'Free Course', url:'https://www.figma.com/community'},
+    advanced:{name:'Material Design — official guidelines', type:'Official Docs', url:'https://m3.material.io/'},
+  }},
+  'Programming Fundamentals': { results: {
+    beginner:{name:'CS50 — Harvard (edX)', type:'Free Course', url:'https://cs50.harvard.edu/x/'},
+    practical:{name:'freeCodeCamp — Programming basics', type:'YouTube', url:'https://www.youtube.com/results?search_query=freeCodeCamp+programming+for+beginners'},
+    complete:{name:'MIT OpenCourseWare — Intro to CS & Programming', type:'Free Course', url:'https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/'},
+    projectBased:{name:'HackerRank — practice problems', type:'Free Course', url:'https://www.hackerrank.com/'},
+    advanced:{name:'GeeksforGeeks — programming fundamentals', type:'Official Docs', url:'https://www.geeksforgeeks.org/'},
+  }},
+  'Mathematics for ML': { results: {
+    beginner:{name:'Khan Academy — Linear Algebra', type:'Free Course', url:'https://www.khanacademy.org/math/linear-algebra'},
+    practical:{name:'3Blue1Brown — Essence of Linear Algebra', type:'YouTube', url:'https://www.youtube.com/results?search_query=3blue1brown+essence+of+linear+algebra'},
+    complete:{name:'Khan Academy — Statistics & Probability', type:'Free Course', url:'https://www.khanacademy.org/math/statistics-probability'},
+    projectBased:{name:'Khan Academy — practice exercises', type:'Free Course', url:'https://www.khanacademy.org/math/linear-algebra'},
+    advanced:{name:'MIT OpenCourseWare — Linear Algebra', type:'Free Course', url:'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/'},
+  }},
+  'Data Visualization': { results: {
+    beginner:{name:'Matplotlib — official tutorials', type:'Official Docs', url:'https://matplotlib.org/stable/tutorials/index.html'},
+    practical:{name:'Seaborn — official gallery', type:'Official Docs', url:'https://seaborn.pydata.org/examples/index.html'},
+    complete:{name:'Kaggle Learn — Data Visualization', type:'Free Course', url:'https://www.kaggle.com/learn/data-visualization'},
+    projectBased:{name:'Kaggle — datasets to visualize', type:'Free Course', url:'https://www.kaggle.com/datasets'},
+    advanced:{name:'Matplotlib — advanced customization', type:'Official Docs', url:'https://matplotlib.org/stable/users/explain/customizing.html'},
+  }},
+  'Deep Learning': { results: {
+    beginner:{name:'deeplearning.ai — Deep Learning Specialization (audit free)', type:'Free Course', url:'https://www.deeplearning.ai/courses/deep-learning-specialization/'},
+    practical:{name:'PyTorch — official tutorials', type:'Official Docs', url:'https://pytorch.org/tutorials/'},
+    complete:{name:'TensorFlow — official tutorials', type:'Official Docs', url:'https://www.tensorflow.org/tutorials'},
+    projectBased:{name:'Kaggle — Digit Recognizer (MNIST)', type:'Free Course', url:'https://www.kaggle.com/competitions/digit-recognizer'},
+    advanced:{name:'PyTorch — advanced documentation', type:'Official Docs', url:'https://pytorch.org/docs/stable/index.html'},
+  }},
+  'AI/ML Specializations (NLP & Computer Vision)': { results: {
+    beginner:{name:'Hugging Face — official NLP course', type:'Free Course', url:'https://huggingface.co/learn/nlp-course'},
+    practical:{name:'OpenCV — official documentation', type:'Official Docs', url:'https://docs.opencv.org/4.x/'},
+    complete:{name:'Hugging Face — Transformers documentation', type:'Official Docs', url:'https://huggingface.co/docs/transformers/index'},
+    projectBased:{name:'Kaggle — NLP & CV competitions', type:'Free Course', url:'https://www.kaggle.com/competitions'},
+    advanced:{name:'Papers with Code — state of the art tracking', type:'Official Docs', url:'https://paperswithcode.com/'},
+  }},
+  'Statistics & Probability': { results: {
+    beginner:{name:'Khan Academy — Statistics & Probability', type:'Free Course', url:'https://www.khanacademy.org/math/statistics-probability'},
+    practical:{name:'Khan Academy — practice exercises', type:'Free Course', url:'https://www.khanacademy.org/math/statistics-probability'},
+    complete:{name:'MIT OpenCourseWare — Probability & Statistics', type:'Free Course', url:'https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/'},
+    projectBased:{name:'Kaggle Learn — free micro-courses', type:'Free Course', url:'https://www.kaggle.com/learn'},
+    advanced:{name:'MIT OpenCourseWare — Statistics for Applications', type:'Free Course', url:'https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/'},
+  }},
+  'Databases (SQL & NoSQL)': { results: {
+    beginner:{name:'W3Schools — SQL Tutorial', type:'Free Course', url:'https://www.w3schools.com/sql/'},
+    practical:{name:'MongoDB — official getting started docs', type:'Official Docs', url:'https://www.mongodb.com/docs/manual/tutorial/getting-started/'},
+    complete:{name:'PostgreSQL — official tutorial', type:'Official Docs', url:'https://www.postgresql.org/docs/current/tutorial.html'},
+    projectBased:{name:'LeetCode — SQL problems', type:'Free Course', url:'https://leetcode.com/problemset/database/'},
+    advanced:{name:'Use The Index, Luke — SQL performance', type:'Free Course', url:'https://use-the-index-luke.com/'},
+  }},
+  'OS & Networking Basics': { results: {
+    beginner:{name:'Professor Messer — Networking basics', type:'YouTube', url:'https://www.youtube.com/results?search_query=professor+messer+networking+basics'},
+    practical:{name:'OSTEP — free Operating Systems textbook', type:'Free Course', url:'https://pages.cs.wisc.edu/~remzi/OSTEP/'},
+    complete:{name:'MIT OpenCourseWare — Operating Systems', type:'Free Course', url:'https://ocw.mit.edu/courses/6-828-operating-system-engineering-fall-2012/'},
+    projectBased:{name:'OverTheWire — Bandit (Linux practice)', type:'Free Course', url:'https://overthewire.org/wargames/bandit/'},
+    advanced:{name:'OSTEP — advanced chapters', type:'Free Course', url:'https://pages.cs.wisc.edu/~remzi/OSTEP/'},
+  }},
+  'System Design Basics': { results: {
+    beginner:{name:'System Design Primer (free, GitHub)', type:'Free Course', url:'https://github.com/donnemartin/system-design-primer'},
+    practical:{name:'GeeksforGeeks — System Design basics', type:'Official Docs', url:'https://www.geeksforgeeks.org/system-design-tutorial/'},
+    complete:{name:'System Design Primer — full guide', type:'Free Course', url:'https://github.com/donnemartin/system-design-primer'},
+    projectBased:{name:'System Design Primer — practice problems', type:'Free Course', url:'https://github.com/donnemartin/system-design-primer#study-guide'},
+    advanced:{name:'High Scalability — real-world case studies', type:'Free Course', url:'http://highscalability.com/'},
+  }},
+  'Jetpack Compose & Android UI': { results: {
+    beginner:{name:'Android Developers — Jetpack Compose docs', type:'Official Docs', url:'https://developer.android.com/jetpack/compose'},
+    practical:{name:'Android Developers — Compose codelabs', type:'Free Course', url:'https://developer.android.com/courses/jetpack-compose/course'},
+    complete:{name:'Android Developers — Compose documentation', type:'Official Docs', url:'https://developer.android.com/jetpack/compose/documentation'},
+    projectBased:{name:'Android — official Compose samples (GitHub)', type:'Free Course', url:'https://github.com/android/compose-samples'},
+    advanced:{name:'Android Developers — Compose performance', type:'Official Docs', url:'https://developer.android.com/jetpack/compose/performance'},
+  }},
+  'APIs & Networking (Mobile/Web)': { results: {
+    beginner:{name:'MDN — Fetch API', type:'Official Docs', url:'https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API'},
+    practical:{name:'Retrofit — official documentation', type:'Official Docs', url:'https://square.github.io/retrofit/'},
+    complete:{name:'MDN — HTTP overview', type:'Official Docs', url:'https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview'},
+    projectBased:{name:'Public APIs — free APIs to practice with', type:'Free Course', url:'https://github.com/public-apis/public-apis'},
+    advanced:{name:'Retrofit — advanced usage guide', type:'Official Docs', url:'https://square.github.io/retrofit/'},
+  }},
+  'Local Storage & Room DB': { results: {
+    beginner:{name:'Android Developers — Room documentation', type:'Official Docs', url:'https://developer.android.com/training/data-storage/room'},
+    practical:{name:'Android Developers — Room codelab', type:'Free Course', url:'https://developer.android.com/codelabs/android-room-with-a-view-kotlin'},
+    complete:{name:'Android Developers — Data storage overview', type:'Official Docs', url:'https://developer.android.com/training/data-storage'},
+    projectBased:{name:'Android — architecture components samples (GitHub)', type:'Free Course', url:'https://github.com/android/architecture-components-samples'},
+    advanced:{name:'Android Developers — Room database migrations', type:'Official Docs', url:'https://developer.android.com/training/data-storage/room/migrating-db-versions'},
+  }},
+  'Publishing Android Apps': { results: {
+    beginner:{name:'Android Developers — Publish your app', type:'Official Docs', url:'https://developer.android.com/studio/publish'},
+    practical:{name:'Google Play — Console help center', type:'Official Docs', url:'https://support.google.com/googleplay/android-developer'},
+    complete:{name:'Android Developers — App signing', type:'Official Docs', url:'https://developer.android.com/studio/publish/app-signing'},
+    projectBased:{name:'Google Play — launch checklist', type:'Official Docs', url:'https://support.google.com/googleplay/android-developer'},
+    advanced:{name:'Google Play — Console policies', type:'Official Docs', url:'https://play.google.com/console/about/guides/'},
+  }},
+  'Linux Fundamentals': { results: {
+    beginner:{name:'OverTheWire — Bandit (free wargame)', type:'Free Course', url:'https://overthewire.org/wargames/bandit/'},
+    practical:{name:'Linux Journey — free interactive course', type:'Free Course', url:'https://linuxjourney.com/'},
+    complete:{name:'The Linux Documentation Project', type:'Official Docs', url:'https://tldp.org/'},
+    projectBased:{name:'OverTheWire — Bandit levels (hands-on)', type:'Free Course', url:'https://overthewire.org/wargames/bandit/'},
+    advanced:{name:'Arch Wiki — deep Linux reference', type:'Official Docs', url:'https://wiki.archlinux.org/'},
+  }},
+  'Ethical Hacking & Pentesting': { results: {
+    beginner:{name:'TryHackMe — beginner rooms', type:'Free Course', url:'https://tryhackme.com/'},
+    practical:{name:'PortSwigger — Web Security Academy', type:'Free Course', url:'https://portswigger.net/web-security'},
+    complete:{name:'Hack The Box — Academy', type:'Free Course', url:'https://academy.hackthebox.com/'},
+    projectBased:{name:'TryHackMe — CTF rooms', type:'Free Course', url:'https://tryhackme.com/'},
+    advanced:{name:'Hack The Box — practice labs', type:'Free Course', url:'https://www.hackthebox.com/'},
+  }},
+  'Cryptography Basics': { results: {
+    beginner:{name:'Khan Academy — Cryptography', type:'Free Course', url:'https://www.khanacademy.org/computing/computer-science/cryptography'},
+    practical:{name:'CryptoHack — free platform', type:'Free Course', url:'https://cryptohack.org/'},
+    complete:{name:'Khan Academy — Cryptography (full course)', type:'Free Course', url:'https://www.khanacademy.org/computing/computer-science/cryptography'},
+    projectBased:{name:'CryptoHack — challenges', type:'Free Course', url:'https://cryptohack.org/'},
+    advanced:{name:'Cryptopals — advanced crypto challenges', type:'Free Course', url:'https://cryptopals.com/'},
+  }},
+  'Terraform & Infrastructure as Code': { results: {
+    beginner:{name:'Terraform — official Get Started guide', type:'Official Docs', url:'https://developer.hashicorp.com/terraform/tutorials/aws-get-started'},
+    practical:{name:'Terraform — official tutorials', type:'Official Docs', url:'https://developer.hashicorp.com/terraform/tutorials'},
+    complete:{name:'Terraform — official documentation', type:'Official Docs', url:'https://developer.hashicorp.com/terraform/docs'},
+    projectBased:{name:'Terraform — AWS provisioning tutorial', type:'Official Docs', url:'https://developer.hashicorp.com/terraform/tutorials/aws-get-started'},
+    advanced:{name:'Terraform — Modules documentation', type:'Official Docs', url:'https://developer.hashicorp.com/terraform/language/modules'},
+  }},
+  'Docker & Containers': { results: {
+    beginner:{name:'Docker — official Get Started guide', type:'Official Docs', url:'https://docs.docker.com/get-started/'},
+    practical:{name:'Docker — language-specific guides', type:'Official Docs', url:'https://docs.docker.com/guides/'},
+    complete:{name:'Docker — official documentation', type:'Official Docs', url:'https://docs.docker.com/'},
+    projectBased:{name:'Docker — sample applications', type:'Official Docs', url:'https://docs.docker.com/guides/'},
+    advanced:{name:'Docker — Compose documentation', type:'Official Docs', url:'https://docs.docker.com/compose/'},
+  }},
+  'CI/CD Basics': { results: {
+    beginner:{name:'GitHub Actions — Quickstart', type:'Official Docs', url:'https://docs.github.com/en/actions/quickstart'},
+    practical:{name:'GitHub Actions — official documentation', type:'Official Docs', url:'https://docs.github.com/en/actions'},
+    complete:{name:'GitHub Actions — understanding workflows', type:'Official Docs', url:'https://docs.github.com/en/actions/using-workflows/about-workflows'},
+    projectBased:{name:'GitHub — starter workflows', type:'Official Docs', url:'https://github.com/actions/starter-workflows'},
+    advanced:{name:'GitHub Actions — advanced workflow features', type:'Official Docs', url:'https://docs.github.com/en/actions'},
+  }},
+  'Design Fundamentals (Color, Typography, Layout)': { results: {
+    beginner:{name:'Figma — Learn design resources', type:'Free Course', url:'https://www.figma.com/resources/learn-design/'},
+    practical:{name:'Material Design — design foundations', type:'Official Docs', url:'https://m3.material.io/foundations'},
+    complete:{name:'Nielsen Norman Group — free UX articles', type:'Free Course', url:'https://www.nngroup.com/articles/'},
+    projectBased:{name:'Figma Community — practice files', type:'Free Course', url:'https://www.figma.com/community'},
+    advanced:{name:'Material Design — advanced guidelines', type:'Official Docs', url:'https://m3.material.io/'},
+  }},
+  'User Research & Usability Testing': { results: {
+    beginner:{name:'Nielsen Norman Group — Usability 101', type:'Free Course', url:'https://www.nngroup.com/articles/usability-101-introduction-to-usability/'},
+    practical:{name:'Nielsen Norman Group — Usability testing basics', type:'Free Course', url:'https://www.nngroup.com/articles/usability-testing-101/'},
+    complete:{name:'Nielsen Norman Group — free article library', type:'Free Course', url:'https://www.nngroup.com/articles/'},
+    projectBased:{name:'Google — UX Research at Google (free resources)', type:'Free Course', url:'https://design.google/library/ux-research-google'},
+    advanced:{name:'Nielsen Norman Group — advanced research methods', type:'Free Course', url:'https://www.nngroup.com/articles/'},
+  }},
+  'Wireframing & Prototyping': { results: {
+    beginner:{name:'Figma — wireframing tutorials', type:'Free Course', url:'https://www.figma.com/resources/learn-design/wireframing/'},
+    practical:{name:'Figma — official prototyping basics', type:'Official Docs', url:'https://help.figma.com/hc/en-us/categories/360002051613-Prototyping'},
+    complete:{name:'Figma — Learn design (full library)', type:'Free Course', url:'https://www.figma.com/resources/learn-design/'},
+    projectBased:{name:'Figma Community — wireframe kits', type:'Free Course', url:'https://www.figma.com/community'},
+    advanced:{name:'Figma — advanced interactive prototyping', type:'Official Docs', url:'https://help.figma.com/hc/en-us/articles/360039818534'},
+  }},
+  'Design Systems': { results: {
+    beginner:{name:'Material Design — official guidelines', type:'Official Docs', url:'https://m3.material.io/'},
+    practical:{name:'Figma — Design systems guide', type:'Free Course', url:'https://www.figma.com/resources/learn-design/design-systems/'},
+    complete:{name:'Material Design — foundations (full)', type:'Official Docs', url:'https://m3.material.io/foundations'},
+    projectBased:{name:'Figma Community — design system templates', type:'Free Course', url:'https://www.figma.com/community'},
+    advanced:{name:'Material Design — advanced theming', type:'Official Docs', url:'https://m3.material.io/styles'},
+  }},
+  'Building Projects & Portfolio': { results: {
+    beginner:{name:'GitHub Pages — free portfolio hosting', type:'Official Docs', url:'https://pages.github.com/'},
+    practical:{name:'GitHub Docs — writing a good README', type:'Official Docs', url:'https://docs.github.com/en/repositories/managing-your-repository-settings-and-features/customizing-your-repository/about-readmes'},
+    complete:{name:'freeCodeCamp — project ideas by skill level', type:'YouTube', url:'https://www.youtube.com/results?search_query=freeCodeCamp+project+ideas+for+beginners'},
+    projectBased:{name:'Kaggle — datasets to build projects with', type:'Free Course', url:'https://www.kaggle.com/datasets'},
+    advanced:{name:'GitHub Docs — profile README guide', type:'Official Docs', url:'https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/customizing-your-profile/managing-your-profile-readme'},
+  }},
+  'Interview & Job Preparation': { results: {
+    beginner:{name:'LeetCode — Interview prep track', type:'Free Course', url:'https://leetcode.com/explore/interview/'},
+    practical:{name:'NeetCode — structured interview roadmap', type:'Free Course', url:'https://neetcode.io/roadmap'},
+    complete:{name:'GeeksforGeeks — Interview preparation guide', type:'Official Docs', url:'https://www.geeksforgeeks.org/interview-preparation-for-software-developers/'},
+    projectBased:{name:'Pramp — free mock interviews', type:'Free Course', url:'https://www.pramp.com/'},
+    advanced:{name:'System Design Primer — for advanced rounds', type:'Free Course', url:'https://github.com/donnemartin/system-design-primer'},
+  }},
+};
+
+/* Maps every roadmap step name to its matching Courses entry */
+const STEP_COURSE_MAP = {
+  'Programming Foundations':'Programming Fundamentals',
+  'Programming Fundamentals':'Programming Fundamentals',
+  'Core Language (Java/C++/Python)':'Programming Fundamentals',
+  'Python':'Python',
+  'Python Basics':'Python',
+  'Python / Scripting':'Python',
+  'Scripting (Python/Bash)':'Python',
+  'Git & GitHub':'Git & GitHub',
+  'Mathematics for ML':'Mathematics for ML',
+  'NumPy':'NumPy & Pandas',
+  'Pandas':'NumPy & Pandas',
+  'NumPy & Pandas':'NumPy & Pandas',
+  'Data Visualization':'Data Visualization',
+  'Machine Learning':'Machine Learning',
+  'Machine Learning Basics':'Machine Learning',
+  'Deep Learning':'Deep Learning',
+  'Advanced Topics':'AI/ML Specializations (NLP & Computer Vision)',
+  'Data Storytelling & Business Acumen':'Data Visualization',
+  'Statistics & Probability':'Statistics & Probability',
+  'SQL':'SQL',
+  'HTML & CSS':'HTML & CSS',
+  'JavaScript':'JavaScript',
+  'React':'React',
+  'Node.js & Express':'Node.js & Express',
+  'Databases':'Databases (SQL & NoSQL)',
+  'Database Basics':'Databases (SQL & NoSQL)',
+  'Data Structures & Algorithms':'Data Structures & Algorithms',
+  'OS & Networking Basics':'OS & Networking Basics',
+  'System Design Basics':'System Design Basics',
+  'Kotlin':'Kotlin / Android',
+  'Android Studio & App Basics':'Kotlin / Android',
+  'Jetpack Compose':'Jetpack Compose & Android UI',
+  'APIs & Networking':'APIs & Networking (Mobile/Web)',
+  'Local Storage (Room DB)':'Local Storage & Room DB',
+  'Publishing to Play Store':'Publishing Android Apps',
+  'Networking Basics':'Cybersecurity Basics',
+  'Linux Fundamentals':'Linux Fundamentals',
+  'Linux & Networking Basics':'Linux Fundamentals',
+  'Security Fundamentals':'Cybersecurity Basics',
+  'Web Application Security':'Cybersecurity Basics',
+  'Ethical Hacking Basics':'Ethical Hacking & Pentesting',
+  'Hands-on Practice (CTFs & Labs)':'Ethical Hacking & Pentesting',
+  'Cryptography Basics':'Cryptography Basics',
+  'Certifications Overview':'Cybersecurity Basics',
+  'Cloud Fundamentals':'Cloud Computing (AWS)',
+  'Core Cloud Services':'Cloud Computing (AWS)',
+  'Monitoring & Security':'Cloud Computing (AWS)',
+  'Infrastructure as Code (Terraform)':'Terraform & Infrastructure as Code',
+  'Containers & Docker':'Docker & Containers',
+  'CI/CD Basics':'CI/CD Basics',
+  'Projects & Certification':'Building Projects & Portfolio',
+  'Design Fundamentals':'Design Fundamentals (Color, Typography, Layout)',
+  'User Research Basics':'User Research & Usability Testing',
+  'Usability Testing':'User Research & Usability Testing',
+  'Wireframing':'Wireframing & Prototyping',
+  'Prototyping':'Wireframing & Prototyping',
+  'Figma':'UI/UX Design (Figma)',
+  'Design Systems':'Design Systems',
+  'Portfolio Projects':'Building Projects & Portfolio',
+  'Full-Stack Projects':'Building Projects & Portfolio',
+  'Projects':'Building Projects & Portfolio',
+  'Portfolio':'Building Projects & Portfolio',
+  'Portfolio & Job Prep':'Interview & Job Preparation',
+  'Internship / Job Prep':'Interview & Job Preparation',
+};
+
+function resolveCourseForStep(stepName){
+  if(COURSES[stepName]) return stepName;
+  if(STEP_COURSE_MAP[stepName]) return STEP_COURSE_MAP[stepName];
+  return null;
+}
+
+/* ================= PROJECTS DATA ================= */
+const PROJECTS = [
+  { id:'spam-classifier', title:'Spam Email Classifier', category:'AI/ML Engineer', level:'Beginner',
+    tech:['Python','NumPy & Pandas','Machine Learning'],
+    idea:'Build a model that classifies emails as spam or not spam using a labeled dataset.',
+    skills:['Python basics','Pandas','Scikit-learn basics'],
+    features:['Load and clean a labeled email dataset','Train a classification model','Test with custom email text','Show prediction confidence'],
+    resources:['Kaggle — SMS Spam Collection dataset (free)'],
+    howItWorks:['Clean and vectorize email text (e.g. TF-IDF)','Train a Naive Bayes or Logistic Regression classifier','Evaluate using accuracy and a confusion matrix'],
+    steps:['Load dataset with Pandas','Preprocess text (lowercase, remove stopwords)','Vectorize with TF-IDF','Split into train/test sets','Train a classifier','Evaluate and tune'],
+    testing:['Test with sample spam and non-spam emails','Check accuracy on the test split'],
+    deployment:'Not required for a beginner project — a Jupyter notebook with clear outputs is enough.',
+    githubStructure:['data/ — dataset files','notebook.ipynb — main code','README.md'],
+    readme:['Project overview and goal','Dataset source and how to run it','Key results (accuracy achieved)'],
+    future:['Try a more advanced model (SVM, Random Forest)','Deploy as a simple web app with Streamlit'] },
+
+  { id:'image-classifier', title:'Image Classifier with CNN', category:'AI/ML Engineer', level:'Intermediate',
+    tech:['Deep Learning','NumPy & Pandas'],
+    idea:'Build a convolutional neural network to classify images into categories (e.g. cats vs dogs).',
+    skills:['Python','NumPy','Deep Learning basics'],
+    features:['Train a CNN on an image dataset','Evaluate accuracy on unseen images','Visualize predictions'],
+    resources:['Kaggle — Dogs vs Cats dataset (free)'],
+    howItWorks:['Load and preprocess images (resize, normalize)','Build a CNN architecture using PyTorch or TensorFlow','Train and validate the model'],
+    steps:['Set up dataset and preprocessing pipeline','Design a simple CNN architecture','Train with a validation split','Evaluate and visualize misclassified examples','Tune hyperparameters'],
+    testing:['Check accuracy/loss curves for overfitting','Test with new unseen images'],
+    deployment:'Optional: wrap with a simple Streamlit or Flask interface for image upload and prediction.',
+    githubStructure:['data/','model.py','train.py','README.md'],
+    readme:['Overview and dataset details','How to train and evaluate the model','Sample results with example predictions'],
+    future:['Use transfer learning (e.g. ResNet) for better accuracy','Deploy as a web app'] },
+
+  { id:'portfolio-site', title:'Personal Portfolio Website', category:'Web Developer', level:'Beginner',
+    tech:['HTML & CSS','JavaScript'],
+    idea:'A responsive personal website showcasing your projects, skills, and contact info.',
+    skills:['HTML','CSS','Basic JavaScript'],
+    features:['Responsive design for mobile and desktop','Projects section with links','Contact form (static or via a form service)'],
+    resources:['—'],
+    howItWorks:['Structure content with semantic HTML','Style with CSS (Flexbox/Grid)','Add small JS interactions (e.g. mobile menu)'],
+    steps:['Plan sections (Home, About, Projects, Contact)','Build HTML structure','Style with CSS, make responsive','Add JS for interactivity','Test on multiple screen sizes'],
+    testing:['Check responsiveness on mobile and desktop','Test all links and the contact form'],
+    deployment:'GitHub Pages or Vercel — both free and simple to set up.',
+    githubStructure:['index.html','style.css','script.js','README.md'],
+    readme:['What the site is for','Live link (once deployed)','Tech used'],
+    future:['Add animations','Add a blog section','Rebuild it with React'] },
+
+  { id:'fullstack-blog', title:'Full-Stack Blog App', category:'Web Developer', level:'Intermediate',
+    tech:['React','Node.js & Express','Databases (SQL & NoSQL)'],
+    idea:'A blog platform where users can create, edit, and read posts.',
+    skills:['React','Node.js','Database basics'],
+    features:['Create/edit/delete posts','Posts stored in a database','Basic authentication (optional)'],
+    resources:['—'],
+    howItWorks:['Frontend built in React fetches data from a Node/Express backend','Backend connects to a database (MongoDB or PostgreSQL)','REST API handles CRUD operations for posts'],
+    steps:['Design database schema for posts','Build backend REST API','Build frontend UI in React','Connect frontend to backend','Add basic styling'],
+    testing:['Test all CRUD operations','Check edge cases (empty post, long text)'],
+    deployment:'Frontend on Vercel, backend on Render — both have free tiers.',
+    githubStructure:['client/ — React app','server/ — Express API','README.md'],
+    readme:['Setup instructions for frontend and backend','API endpoints overview','Tech stack used'],
+    future:['Add user authentication','Add comments feature','Add image uploads for posts'] },
+
+  { id:'sales-dashboard', title:'Sales Data Dashboard', category:'Data Scientist', level:'Beginner',
+    tech:['NumPy & Pandas','Data Visualization'],
+    idea:'Analyze a sales dataset and build a visual dashboard of key insights.',
+    skills:['Pandas','Data Visualization basics'],
+    features:['Clean and explore a sales dataset','Charts for revenue trends, top products, regions','Summary of key insights'],
+    resources:['Kaggle — sample sales datasets (free)'],
+    howItWorks:['Load and clean data with Pandas','Aggregate sales by time period, product, region','Visualize using Matplotlib/Seaborn'],
+    steps:['Load and inspect the dataset','Clean missing/incorrect values','Create aggregations (monthly, by category)','Build 4-5 key charts','Write a short summary of insights'],
+    testing:['Verify aggregation numbers match raw data','Check charts render correctly for edge cases'],
+    deployment:'A Jupyter notebook is sufficient; optionally publish as a static HTML report.',
+    githubStructure:['data/','analysis.ipynb','README.md'],
+    readme:['Dataset overview','Key findings summary','How to run the notebook'],
+    future:['Turn into an interactive dashboard (Streamlit/Plotly Dash)','Add predictive elements (e.g. sales forecast)'] },
+
+  { id:'movie-recommender', title:'Movie Recommendation System', category:'Data Scientist', level:'Intermediate',
+    tech:['Machine Learning','NumPy & Pandas'],
+    idea:'Build a system that recommends movies based on user preferences or similarity.',
+    skills:['Pandas','Machine Learning basics'],
+    features:['Content-based or collaborative filtering recommendations','Search a movie and get similar suggestions','Basic evaluation of recommendation quality'],
+    resources:['MovieLens dataset (free, GroupLens)'],
+    howItWorks:['Compute similarity between movies (content-based) using genres/descriptions','Or use collaborative filtering based on user ratings','Return top-N recommendations for a given movie/user'],
+    steps:['Load and clean the MovieLens dataset','Build a similarity matrix (content-based) or matrix factorization (collaborative)','Create a recommend() function','Test with sample movies/users'],
+    testing:['Manually check if recommendations make sense','Test edge cases (movie not in dataset)'],
+    deployment:'Optional: wrap with a simple Streamlit search interface.',
+    githubStructure:['data/','recommender.py','README.md'],
+    readme:['Approach used (content-based or collaborative)','How to run and query recommendations','Example outputs'],
+    future:['Combine content-based and collaborative approaches (hybrid)','Deploy as a web app'] },
+
+  { id:'cli-todo', title:'CLI To-Do App', category:'Software Developer', level:'Beginner',
+    tech:['Programming Fundamentals'],
+    idea:'A command-line to-do list app to add, view, and complete tasks.',
+    skills:['Core language basics (Python/Java/C++)','File handling'],
+    features:['Add, list, complete, and delete tasks','Tasks saved between runs (file-based storage)'],
+    resources:['—'],
+    howItWorks:['Tasks are stored in a local file (JSON or text)','Command-line arguments or a simple menu control actions'],
+    steps:['Design the task data structure','Build add/list/complete/delete functions','Add file-based persistence','Build a simple menu or CLI argument interface','Test all operations'],
+    testing:['Test each operation (add, complete, delete)','Test persistence across multiple runs'],
+    deployment:'Not required — runs locally via the command line.',
+    githubStructure:['todo.py (or .java/.cpp)','tasks.json','README.md'],
+    readme:['How to run the app','Available commands','Example usage'],
+    future:['Add due dates and priorities','Build a simple GUI or web version'] },
+
+  { id:'url-shortener', title:'URL Shortener Service', category:'Software Developer', level:'Intermediate',
+    tech:['Databases (SQL & NoSQL)','System Design Basics'],
+    idea:'A backend service that shortens long URLs and redirects users when the short link is visited.',
+    skills:['REST APIs','Database basics','Basic system design'],
+    features:['Generate a short code for any URL','Redirect from short code to original URL','Track click counts (optional)'],
+    resources:['—'],
+    howItWorks:['Store a mapping of short codes to original URLs in a database','On request, generate a unique short code (hash or random)','On visiting the short URL, look up and redirect'],
+    steps:['Design the database schema','Build the shorten endpoint','Build the redirect endpoint','Add basic validation and error handling','Test with multiple URLs'],
+    testing:['Test with duplicate URLs','Test invalid/expired short codes'],
+    deployment:'Deploy the API on Render or Railway (free tiers).',
+    githubStructure:['app.py / server.js','database schema file','README.md'],
+    readme:['API endpoints and usage','How to run locally','Tech stack used'],
+    future:['Add click analytics','Add user accounts to manage their links'] },
+
+  { id:'notes-app', title:'Simple Notes App', category:'Android Developer', level:'Beginner',
+    tech:['Kotlin / Android'],
+    idea:'An app to create, edit, and delete text notes, saved locally on the device.',
+    skills:['Kotlin basics','Jetpack Compose basics'],
+    features:['Add, edit, delete notes','Notes persist after closing the app'],
+    resources:['—'],
+    howItWorks:['Notes are stored locally using a Room database','UI built with Jetpack Compose'],
+    steps:['Design the note data model','Set up the Room database','Build the UI with Compose (list + add/edit screens)','Connect UI to the database','Test all CRUD operations'],
+    testing:['Test adding, editing, deleting notes','Test app restart to confirm persistence'],
+    deployment:'Run on an emulator or physical device via Android Studio.',
+    githubStructure:['app/ — Android project','README.md'],
+    readme:['App overview and features','How to build and run in Android Studio','Screenshots (optional)'],
+    future:['Add note categories/tags','Add search functionality'] },
+
+  { id:'weather-app', title:'Weather App with API', category:'Android Developer', level:'Intermediate',
+    tech:['Kotlin / Android','APIs & Networking (Mobile/Web)'],
+    idea:'An app that fetches and displays current weather for a searched city.',
+    skills:['Kotlin','APIs & Networking','Jetpack Compose'],
+    features:['Search weather by city name','Display temperature, conditions, and forecast','Handle loading and error states'],
+    resources:['OpenWeatherMap API (free tier)'],
+    howItWorks:['App calls a weather API using Retrofit','Response is parsed and displayed in the Compose UI'],
+    steps:['Set up Retrofit and API key','Build the search UI','Fetch and parse weather data','Handle loading/error states','Polish the UI'],
+    testing:['Test with valid and invalid city names','Test behavior with no internet connection'],
+    deployment:'Run on an emulator or physical device via Android Studio.',
+    githubStructure:['app/','README.md'],
+    readme:['Setup instructions (API key required)','App features and screenshots','Tech stack used'],
+    future:['Add a 5-day forecast view','Add location-based weather (GPS)'] },
+
+  { id:'password-checker', title:'Password Strength Checker', category:'Cybersecurity', level:'Beginner',
+    tech:['Python','Cybersecurity Basics'],
+    idea:'A tool that evaluates password strength and suggests improvements.',
+    skills:['Python basics','Regular expressions'],
+    features:['Score password strength (weak/medium/strong)','Explain why a password is weak','Suggest improvements'],
+    resources:['—'],
+    howItWorks:['Check password against rules: length, character variety, common password lists','Score based on how many rules are satisfied'],
+    steps:['Define strength criteria','Write functions to check each criterion','Combine into an overall score','Build a simple CLI or basic web interface','Test with various passwords'],
+    testing:['Test with weak, medium, and strong sample passwords','Test edge cases (empty input, very long passwords)'],
+    deployment:'Runs locally via CLI, or wrap in a simple web page.',
+    githubStructure:['checker.py','README.md'],
+    readme:['How the scoring works','How to run the tool','Example outputs'],
+    future:['Check against known breached password lists','Add a simple web UI'] },
+
+  { id:'port-scanner', title:'Network Port Scanner', category:'Cybersecurity', level:'Intermediate',
+    tech:['Python','Cybersecurity Basics'],
+    idea:'A tool that scans a target (with permission) for open network ports.',
+    skills:['Python','Networking basics'],
+    features:['Scan a range of ports on a given IP/host','Report open vs closed ports','Basic service identification'],
+    resources:['—'],
+    howItWorks:['Attempts a socket connection to each port in a range','Records which ports respond (open) vs time out (closed/filtered)'],
+    steps:['Set up basic socket connection logic','Loop through a port range','Add multithreading for speed','Report results clearly','Test only on systems you own or have permission to scan'],
+    testing:['Test against localhost and a system you control','Verify results against a known tool like Nmap'],
+    deployment:'Runs locally via CLI. Never scan systems without explicit permission.',
+    githubStructure:['scanner.py','README.md'],
+    readme:['Legal/ethical usage warning','How to run the tool','Example output'],
+    future:['Add banner grabbing for service identification','Compare results against Nmap for accuracy'] },
+
+  { id:'static-hosting', title:'Static Website Hosting on Cloud', category:'Cloud Engineer', level:'Beginner',
+    tech:['Cloud Computing (AWS)','HTML & CSS'],
+    idea:'Host a static website using cloud storage and a CDN.',
+    skills:['Basic cloud console navigation','HTML/CSS basics'],
+    features:['Website hosted and publicly accessible','HTTPS enabled via CDN'],
+    resources:['—'],
+    howItWorks:['Static files are uploaded to a cloud storage bucket configured for web hosting','A CDN in front improves speed and adds HTTPS'],
+    steps:['Create a storage bucket and enable static website hosting','Upload HTML/CSS/JS files','Configure public access correctly','(Optional) Add a CDN in front for HTTPS','Test the live URL'],
+    testing:['Verify the site loads correctly from the public URL','Test on mobile and desktop'],
+    deployment:'Live on a cloud provider\'s free tier (AWS S3, Azure Static Web Apps, or GCP Storage).',
+    githubStructure:['website files (html/css/js)','README.md with deployment steps'],
+    readme:['Steps to deploy','Live URL','Tech used'],
+    future:['Automate deployment with a CI/CD pipeline','Add a custom domain'] },
+
+  { id:'docker-cicd', title:'Dockerized App Deployment with CI/CD', category:'Cloud Engineer', level:'Intermediate',
+    tech:['Containers & Docker','CI/CD Basics'],
+    idea:'Containerize a simple app and set up an automated deployment pipeline.',
+    skills:['Docker basics','Git & GitHub','CI/CD basics'],
+    features:['App runs in a Docker container','Automated build and deploy on every push to GitHub'],
+    resources:['—'],
+    howItWorks:['App is packaged with a Dockerfile','GitHub Actions builds the image and deploys it on every push to main'],
+    steps:['Write a Dockerfile for the app','Test the container locally','Set up a GitHub Actions workflow','Configure deployment to a cloud service','Verify automated deployment works'],
+    testing:['Test the app inside the container locally','Push a change and confirm the pipeline deploys correctly'],
+    deployment:'Deploy the container to a service like Render, Railway, or AWS ECS (free/low-cost tiers).',
+    githubStructure:['Dockerfile','.github/workflows/deploy.yml','README.md'],
+    readme:['How to build and run the container locally','How the CI/CD pipeline works','Live URL'],
+    future:['Add automated tests to the pipeline','Add staging and production environments'] },
+
+  { id:'redesign-screen', title:'Redesign a Mobile App Screen', category:'UI/UX Designer', level:'Beginner',
+    tech:['UI/UX Design (Figma)','Design Fundamentals (Color, Typography, Layout)'],
+    idea:'Take an existing app screen and redesign it with improved usability and visual design.',
+    skills:['Figma basics','Design fundamentals'],
+    features:['Before/after comparison','Documented design decisions'],
+    resources:['—'],
+    howItWorks:['Analyze the original screen for usability issues','Redesign using better hierarchy, spacing, and color','Present with a short case study explaining choices'],
+    steps:['Pick a screen from an app you use','List usability/visual issues','Redesign in Figma','Write a short explanation of your changes','Get feedback from 2-3 people'],
+    testing:['Get feedback from a few people on clarity and usability','Compare against the original for improvements'],
+    deployment:'Not applicable — this is a design case study, not a deployed product.',
+    githubStructure:['Not code-based — share as a Figma link or exported images in a portfolio'],
+    readme:['Case study write-up: problem, process, outcome'],
+    future:['Turn it into an interactive prototype','Apply the same process to a full app flow'] },
+
+  { id:'design-system', title:'Complete Design System in Figma', category:'UI/UX Designer', level:'Intermediate',
+    tech:['Design Systems','UI/UX Design (Figma)'],
+    idea:'Build a small design system (colors, typography, components) for a hypothetical app.',
+    skills:['Figma (components, variants)','Design fundamentals'],
+    features:['Reusable components (buttons, inputs, cards)','Defined color and typography styles','Applied in 2-3 sample screens'],
+    resources:['—'],
+    howItWorks:['Define design tokens (colors, spacing, typography) first','Build reusable components with variants (e.g. button states)','Apply the system to sample screens to prove it works'],
+    steps:['Define color palette and typography scale','Build core components with variants','Document usage guidelines','Apply the system to 2-3 sample screens','Get feedback and refine'],
+    testing:['Check consistency across all sample screens','Get feedback on clarity of documentation'],
+    deployment:'Not applicable — share as a Figma file/link in your portfolio.',
+    githubStructure:['Not code-based — share as a Figma link'],
+    readme:['Overview of the design system','Link to the Figma file','Screens where it was applied'],
+    future:['Expand into a full component library','Publish as a shareable Figma library'] },
+];
+const LEVEL_ORDER = {'Beginner':1,'Intermediate':2,'Advanced':3};
+
+/* appState declared early so Courses/Projects rendering (which runs immediately below) can safely reference it */
+let appState = {
+  user: null,
+  progress: {},
+  bookmarks: { courses: [], projects: [] }
+};
+let USERS_DB = {};
+
+const exploreGrid = document.getElementById('exploreGrid');
+EXPLORE.forEach(p=>{
+  const card = document.createElement('div');
+  card.className='path-card';
+  card.innerHTML = `<div class="ico">${p.ico}</div><h3>${p.name}</h3><p>${p.desc}</p>`;
+  card.addEventListener('click',()=>{
+    document.getElementById('roadmap').scrollIntoView({behavior:'smooth'});
+  });
+  exploreGrid.appendChild(card);
+});
+
+/* ================= COURSES ================= */
+const CAT_LABELS = {
+  beginner:'Best for beginners', practical:'Best practical course', complete:'Best complete course',
+  projectBased:'Best project-based course', advanced:'Best advanced resource'
+};
+const courseChips = document.getElementById('courseChips');
+const courseResult = document.getElementById('courseResult');
+const courseSearchInput = document.getElementById('courseSearchInput');
+
+Object.keys(COURSES).forEach(topic=>{
+  const chip = document.createElement('button');
+  chip.className='course-chip';
+  chip.textContent = topic;
+  chip.addEventListener('click', ()=>{ courseSearchInput.value = topic; showCourse(topic); });
+  courseChips.appendChild(chip);
+});
+
+function findCourseMatch(query){
+  const q = query.trim().toLowerCase();
+  if(!q) return null;
+  const exact = Object.keys(COURSES).find(t=>t.toLowerCase()===q);
+  if(exact) return exact;
+  return Object.keys(COURSES).find(t=>t.toLowerCase().includes(q) || q.includes(t.toLowerCase()));
+}
+
+function showCourse(topic){
+  [...courseChips.children].forEach(c=>c.classList.toggle('active', c.textContent===topic));
+  const data = COURSES[topic];
+  if(!data){
+    courseResult.innerHTML = `<div class="course-empty">No course found for "${topic}" yet — more topics are being added. Try one of the chips above, or ask Mikasa!</div>`;
+    return;
+  }
+  const saved = isBookmarked('courses', topic);
+  let html = `<div class="course-result-head" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+    <div><h3 style="display:inline;">${topic}</h3><br><span>Curated resources</span></div>
+    <button class="bookmark-btn${saved?' saved':''}" id="courseBookmarkBtn" title="Save course">${saved?'🔖':'🏷️'}</button>
+  </div><div class="course-cat-grid">`;
+  Object.keys(CAT_LABELS).forEach(cat=>{
+    const r = data.results[cat];
+    if(!r) return;
+    html += `
+      <div class="course-cat-card">
+        <span class="cc-label">${CAT_LABELS[cat]}</span>
+        <a href="${r.url}" target="_blank" rel="noopener">${r.name}<span class="cc-type">${r.type}</span></a>
+      </div>`;
+  });
+  html += `</div>`;
+  courseResult.innerHTML = html;
+  document.getElementById('courseBookmarkBtn').addEventListener('click', ()=> toggleBookmark('courses', topic));
+}
+function refreshCourseBookmarkBtn(){
+  const btn = document.getElementById('courseBookmarkBtn');
+  if(!btn) return;
+  const topic = document.querySelector('.course-result-head h3');
+  if(!topic) return;
+  const saved = isBookmarked('courses', topic.textContent);
+  btn.classList.toggle('saved', saved);
+  btn.textContent = saved ? '🔖' : '🏷️';
+}
+
+document.getElementById('courseSearchBtn').addEventListener('click', ()=>{
+  const match = findCourseMatch(courseSearchInput.value);
+  if(match) showCourse(match);
+  else courseResult.innerHTML = `<div class="course-empty">No course found for "${courseSearchInput.value}" yet — more topics are being added. Try one of the chips above, or ask Mikasa!</div>`;
+});
+courseSearchInput.addEventListener('keypress',(e)=>{
+  if(e.key==='Enter') document.getElementById('courseSearchBtn').click();
+});
+showCourse('Python');
+
+/* ================= PROJECTS SECTION ================= */
+const PROJECT_CATEGORIES = ['All', ...Object.keys(ROADMAPS)];
+const PROJECT_LEVELS = ['All','Beginner','Intermediate','Advanced'];
+let projectFilters = { category:'All', level:'All' };
+
+const projectCategoryFilter = document.getElementById('projectCategoryFilter');
+const projectLevelFilter = document.getElementById('projectLevelFilter');
+const projectGrid = document.getElementById('projectGrid');
+
+PROJECT_CATEGORIES.forEach(cat=>{
+  const chip = document.createElement('button');
+  chip.className = 'filter-chip' + (cat==='All' ? ' active' : '');
+  chip.textContent = cat;
+  chip.addEventListener('click', ()=>{
+    projectFilters.category = cat;
+    [...projectCategoryFilter.children].forEach(c=>c.classList.toggle('active', c===chip));
+    renderProjectGrid();
+  });
+  projectCategoryFilter.appendChild(chip);
+});
+PROJECT_LEVELS.forEach(lvl=>{
+  const chip = document.createElement('button');
+  chip.className = 'filter-chip' + (lvl==='All' ? ' active' : '');
+  chip.textContent = lvl;
+  chip.addEventListener('click', ()=>{
+    projectFilters.level = lvl;
+    [...projectLevelFilter.children].forEach(c=>c.classList.toggle('active', c===chip));
+    renderProjectGrid();
+  });
+  projectLevelFilter.appendChild(chip);
+});
+
+function projectCardHTML(p){
+  const saved = isBookmarked('projects', p.id);
+  return `
+    <div class="project-card" data-id="${p.id}" style="cursor:default;">
+      <div class="pc-top">
+        <h3 style="cursor:pointer;" data-open="${p.id}">${p.title}</h3>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="pc-level">${p.level}</span>
+          <button class="bookmark-btn${saved?' saved':''}" data-bookmark="${p.id}" title="Save project">${saved?'🔖':'🏷️'}</button>
+        </div>
+      </div>
+      <p data-open="${p.id}" style="cursor:pointer;">${p.idea}</p>
+      <div class="pc-tech" data-open="${p.id}" style="cursor:pointer;">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div>
+    </div>`;
+}
+
+function renderProjectGrid(){
+  const filtered = PROJECTS.filter(p=>
+    (projectFilters.category==='All' || p.category===projectFilters.category) &&
+    (projectFilters.level==='All' || p.level===projectFilters.level)
+  );
+  if(filtered.length===0){
+    projectGrid.innerHTML = `<div class="project-empty">No projects match these filters yet. Try a different category or level.</div>`;
+    return;
+  }
+  projectGrid.innerHTML = filtered.map(projectCardHTML).join('');
+  wireProjectCardEvents(projectGrid);
+}
+function wireProjectCardEvents(container){
+  [...container.querySelectorAll('[data-open]')].forEach(el=>{
+    el.addEventListener('click', ()=> openProjectModal(el.dataset.open));
+  });
+  [...container.querySelectorAll('[data-bookmark]')].forEach(btn=>{
+    btn.addEventListener('click', (e)=>{ e.stopPropagation(); toggleBookmark('projects', btn.dataset.bookmark); });
+  });
+}
+renderProjectGrid();
+
+function openProjectModal(id){
+  const p = PROJECTS.find(x=>x.id===id);
+  if(!p) return;
+  const courseKey = resolveCourseForStep(p.tech[0]);
+  const saved = isBookmarked('projects', p.id);
+  modalBody.innerHTML = `
+    <div class="modal-top">
+      <h3>${p.title}</h3>
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <span class="modal-tag">${p.category} · ${p.level}</span>
+    <div class="modal-sec"><h4>Project idea</h4><p>${p.idea}</p></div>
+    <div class="modal-sec"><h4>Required skills</h4><ul>${p.skills.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Technologies</h4><ul>${p.tech.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Features</h4><ul>${p.features.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Dataset / resources</h4><ul>${p.resources.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>How it works</h4><ul>${p.howItWorks.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Step-by-step development</h4><ul>${p.steps.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Testing</h4><ul>${p.testing.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Deployment</h4><p>${p.deployment}</p></div>
+    <div class="modal-sec"><h4>GitHub structure</h4><ul>${p.githubStructure.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>README guidance</h4><ul>${p.readme.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Future improvements</h4><ul>${p.future.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-actions">
+      <button class="btn${saved?' primary':''}" id="modalBookmarkBtn" style="flex:1;justify-content:center;">${saved?'🔖 Saved':'🏷️ Save project'}</button>
+    </div>
+    ${courseKey ? `<div class="modal-actions"><button class="btn" id="viewCourseBtn" style="width:100%;justify-content:center;">📚 View course resources for "${courseKey}"</button></div>` : ''}
+  `;
+  modalBackdrop.classList.add('open');
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('modalBookmarkBtn').addEventListener('click', ()=>{
+    toggleBookmark('projects', p.id);
+    openProjectModal(id);
+  });
+  const viewCourseBtn = document.getElementById('viewCourseBtn');
+  if(viewCourseBtn){
+    viewCourseBtn.addEventListener('click', ()=>{
+      closeModal();
+      document.getElementById('courseSearchInput').value = courseKey;
+      showCourse(courseKey);
+      document.getElementById('courses').scrollIntoView({behavior:'smooth'});
+    });
+  }
+}
+
+/* ================= WHAT SHOULD I BUILD? ================= */
+const BUILD_SKILLS = ['Python','JavaScript','HTML & CSS','SQL','React','Kotlin / Android','Figma'];
+const BUILD_TIMES = ['A few hours','1 week','2-4 weeks','1+ month'];
+let buildState = { skill:null, level:null, interest:null, time:null };
+
+function buildChipRow(containerId, options, stateKey){
+  const container = document.getElementById(containerId);
+  options.forEach(opt=>{
+    const chip = document.createElement('button');
+    chip.className='quiz-chip';
+    chip.textContent = opt;
+    chip.type='button';
+    chip.addEventListener('click', ()=>{
+      buildState[stateKey] = opt;
+      [...container.children].forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      document.getElementById('buildSubmitBtn').disabled = !(buildState.skill && buildState.level && buildState.interest && buildState.time);
+    });
+    container.appendChild(chip);
+  });
+}
+buildChipRow('buildSkill', BUILD_SKILLS, 'skill');
+buildChipRow('buildLevel', ['Beginner','Intermediate','Advanced'], 'level');
+buildChipRow('buildInterest', Object.keys(ROADMAPS), 'interest');
+buildChipRow('buildTime', BUILD_TIMES, 'time');
+
+document.getElementById('buildSubmitBtn').addEventListener('click', ()=>{
+  const maxLevel = buildState.time==='A few hours' ? 1 : (buildState.time==='1 week' ? LEVEL_ORDER[buildState.level] : 3);
+  let matches = PROJECTS.filter(p=>
+    p.category===buildState.interest && LEVEL_ORDER[p.level] <= Math.max(maxLevel, 1)
+  );
+  if(matches.length===0){
+    matches = PROJECTS.filter(p=> p.category===buildState.interest);
+  }
+  const bySkill = matches.filter(p=> p.tech.some(t=> t.toLowerCase().includes(buildState.skill.toLowerCase())));
+  const finalMatches = (bySkill.length>0 ? bySkill : matches).slice(0,3);
+
+  const grid = document.getElementById('buildResultGrid');
+  if(finalMatches.length===0){
+    grid.innerHTML = `<div class="project-empty">No projects match yet for "${buildState.interest}" — more are being added. Try a different interest, or browse all Projects above.</div>`;
+  } else {
+    grid.innerHTML = finalMatches.map(projectCardHTML).join('');
+    wireProjectCardEvents(grid);
+  }
+  grid.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ================= I'M CONFUSED — HELP ME CHOOSE ================= */
+const CONFUSED_INTERESTS = ['Coding','AI','Websites','Apps','Data','Security','Design','Games'];
+const CONFUSED_LEVELS = ['Beginner','Intermediate','Advanced'];
+const CONFUSED_PURPOSES = ['Internship','Job','Freelancing','College','Skill development'];
+const INTEREST_TO_GOAL = {
+  'Coding':'Software Developer', 'AI':'AI/ML Engineer', 'Websites':'Web Developer',
+  'Apps':'Android Developer', 'Data':'Data Scientist', 'Security':'Cybersecurity',
+  'Design':'UI/UX Designer', 'Games':'Software Developer'
+};
+let confusedState = { interests:[], level:null, purpose:null };
+
+const confusedInterestsEl = document.getElementById('confusedInterests');
+CONFUSED_INTERESTS.forEach(i=>{
+  const chip = document.createElement('button');
+  chip.className='quiz-chip'; chip.type='button'; chip.textContent = i;
+  chip.addEventListener('click', ()=>{
+    chip.classList.toggle('selected');
+    if(confusedState.interests.includes(i)) confusedState.interests = confusedState.interests.filter(x=>x!==i);
+    else confusedState.interests.push(i);
+    updateConfusedSubmit();
+  });
+  confusedInterestsEl.appendChild(chip);
+});
+function buildConfusedSingle(containerId, options, stateKey){
+  const container = document.getElementById(containerId);
+  options.forEach(opt=>{
+    const chip = document.createElement('button');
+    chip.className='quiz-chip'; chip.type='button'; chip.textContent = opt;
+    chip.addEventListener('click', ()=>{
+      confusedState[stateKey] = opt;
+      [...container.children].forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      updateConfusedSubmit();
+    });
+    container.appendChild(chip);
+  });
+}
+buildConfusedSingle('confusedLevel', CONFUSED_LEVELS, 'level');
+buildConfusedSingle('confusedPurpose', CONFUSED_PURPOSES, 'purpose');
+
+function updateConfusedSubmit(){
+  document.getElementById('confusedSubmitBtn').disabled = !(confusedState.interests.length>0 && confusedState.level && confusedState.purpose);
+}
+
+document.getElementById('confusedStartBtn').addEventListener('click', ()=>{
+  document.getElementById('confusedToggleWrap').style.display='none';
+  document.getElementById('confusedQuiz').style.display='block';
+});
+
+document.getElementById('confusedSubmitBtn').addEventListener('click', ()=>{
+  const scores = {};
+  confusedState.interests.forEach(i=>{
+    const goal = INTEREST_TO_GOAL[i];
+    scores[goal] = (scores[goal]||0) + 1;
+  });
+  const bestGoal = Object.keys(scores).sort((a,b)=> scores[b]-scores[a])[0];
+  const resultEl = document.getElementById('confusedResult');
+  resultEl.classList.add('show');
+  resultEl.innerHTML = `
+    <span class="qr-label">Recommended for you</span>
+    <h3>${bestGoal}</h3>
+    <p>Based on your interest in ${confusedState.interests.join(', ')} at a ${confusedState.level.toLowerCase()} level, aiming for ${confusedState.purpose.toLowerCase()} — this path is a strong starting point. ${ROADMAPS[bestGoal].tagline}</p>
+    <div class="quiz-result-actions">
+      <button class="btn primary" id="confusedGenerateBtn">Generate My Roadmap</button>
+      <button class="btn" id="confusedExploreBtn">Explore other paths</button>
+    </div>
+  `;
+  resultEl.scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('confusedGenerateBtn').addEventListener('click', ()=> jumpToRoadmapGoal(bestGoal));
+  document.getElementById('confusedExploreBtn').addEventListener('click', ()=> document.getElementById('explore').scrollIntoView({behavior:'smooth'}));
+});
+
+/* ================= APP STATE (session-only, resets on reload) ================= */
+function markStepComplete(goal, idx){
+  if(!appState.progress[goal]) appState.progress[goal] = [];
+  if(!appState.progress[goal].includes(idx)) appState.progress[goal].push(idx);
+  renderDashboard();
+  persistUserState();
+}
+
+function toggleBookmark(type, id){
+  const list = appState.bookmarks[type];
+  const i = list.indexOf(id);
+  if(i>-1) list.splice(i,1); else list.push(id);
+  renderDashboard();
+  if(type==='courses' && document.getElementById('courseResult')) refreshCourseBookmarkBtn();
+  if(type==='projects') renderProjectGrid();
+  persistUserState();
+}
+function isBookmarked(type, id){ return appState.bookmarks[type].includes(id); }
+
+/* ================= AUTH ================= */
+const authOverlay = document.getElementById('authOverlay');
+const authNavBtn = document.getElementById('authNavBtn');
+const authMobileBtn = document.getElementById('authMobileBtn');
+
+function openAuth(){ authOverlay.classList.add('open'); }
+function closeAuth(){ authOverlay.classList.remove('open'); }
+document.getElementById('authCloseBtn').addEventListener('click', closeAuth);
+authOverlay.addEventListener('click',(e)=>{ if(e.target===authOverlay) closeAuth(); });
+
+document.getElementById('authTabSignup').addEventListener('click', ()=>{
+  document.getElementById('authTabSignup').classList.add('active');
+  document.getElementById('authTabLogin').classList.remove('active');
+  document.getElementById('signupForm').style.display='block';
+  document.getElementById('loginForm').style.display='none';
+  document.getElementById('authTitle').textContent = 'Create your account';
+});
+document.getElementById('authTabLogin').addEventListener('click', ()=>{
+  document.getElementById('authTabLogin').classList.add('active');
+  document.getElementById('authTabSignup').classList.remove('active');
+  document.getElementById('loginForm').style.display='block';
+  document.getElementById('signupForm').style.display='none';
+  document.getElementById('authTitle').textContent = 'Welcome back';
+});
+
+function singleChipRow(containerId, options, stateObj, key){
+  const container = document.getElementById(containerId);
+  options.forEach(opt=>{
+    const chip = document.createElement('button');
+    chip.type='button'; chip.className='quiz-chip'; chip.textContent=opt;
+    chip.addEventListener('click', ()=>{
+      stateObj[key]=opt;
+      [...container.children].forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+    });
+    container.appendChild(chip);
+  });
+}
+let signupTemp = { branch:null, goal:null, interests:[] };
+singleChipRow('suBranch', BRANCHES, signupTemp, 'branch');
+singleChipRow('suGoal', Object.keys(ROADMAPS), signupTemp, 'goal');
+const suInterestsEl = document.getElementById('suInterests');
+CONFUSED_INTERESTS.forEach(i=>{
+  const chip = document.createElement('button');
+  chip.type='button'; chip.className='quiz-chip'; chip.textContent=i;
+  chip.addEventListener('click', ()=>{
+    chip.classList.toggle('selected');
+    if(signupTemp.interests.includes(i)) signupTemp.interests = signupTemp.interests.filter(x=>x!==i);
+    else signupTemp.interests.push(i);
+  });
+  suInterestsEl.appendChild(chip);
+});
+
+document.getElementById('signupForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim().toLowerCase();
+  const password = document.getElementById('suPassword').value;
+  if(!name || !email || !password){ return; }
+  const profileBase = {
+    name,
+    branch: signupTemp.branch || 'CSE',
+    gradYear: document.getElementById('suGradYear').value || null,
+    interests: signupTemp.interests.slice(),
+    goal: signupTemp.goal || null
+  };
+
+  if(backendReady){
+    const { data, error } = await supabaseClient.auth.signUp({ email, password });
+    if(error){ alert(error.message); return; }
+    const userId = data.user.id;
+    const { error: insertErr } = await supabaseClient.from('profiles').insert({
+      id: userId, name: profileBase.name, branch: profileBase.branch,
+      grad_year: profileBase.gradYear, interests: profileBase.interests, goal: profileBase.goal,
+      progress: {}, bookmarks: { courses:[], projects:[] }
+    });
+    if(insertErr){ alert(insertErr.message); return; }
+    appState.user = { id:userId, email, ...profileBase };
+    appState.progress = {};
+    appState.bookmarks = { courses:[], projects:[] };
+    if(data.session === null){
+      alert('Account created! Check your email to confirm, then log in.');
+    }
+  } else {
+    USERS_DB[email] = { password, profile: { email, ...profileBase } };
+    appState.user = { email, ...profileBase };
+  }
+
+  closeAuth();
+  updateAuthUI();
+  renderDashboard();
+  document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('loginForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const email = document.getElementById('liEmail').value.trim().toLowerCase();
+  const password = document.getElementById('liPassword').value;
+
+  if(backendReady){
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if(error){ alert(error.message); return; }
+    const { data: profileData, error: profileErr } = await supabaseClient.from('profiles').select('*').eq('id', data.user.id).single();
+    if(profileErr){ alert(profileErr.message); return; }
+    appState.user = {
+      id: data.user.id, email, name: profileData.name, branch: profileData.branch,
+      gradYear: profileData.grad_year, interests: profileData.interests, goal: profileData.goal
+    };
+    appState.progress = profileData.progress || {};
+    appState.bookmarks = profileData.bookmarks || { courses:[], projects:[] };
+  } else {
+    const record = USERS_DB[email];
+    if(!record || record.password !== password){
+      alert('No matching account found in this session. Since backend is not connected yet, please Sign Up first — accounts aren\'t saved between visits.');
+      return;
+    }
+    appState.user = record.profile;
+  }
+
+  closeAuth();
+  updateAuthUI();
+  renderDashboard();
+  document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});
+});
+
+async function persistUserState(){
+  if(!backendReady || !appState.user) return;
+  await supabaseClient.from('profiles').update({
+    progress: appState.progress, bookmarks: appState.bookmarks
+  }).eq('id', appState.user.id);
+}
+
+async function logout(){
+  if(backendReady) await supabaseClient.auth.signOut();
+  appState.user = null;
+  appState.progress = {};
+  appState.bookmarks = { courses:[], projects:[] };
+  updateAuthUI();
+  renderDashboard();
+}
+
+async function restoreSession(){
+  if(!backendReady) return;
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if(!session) return;
+  const { data: profileData } = await supabaseClient.from('profiles').select('*').eq('id', session.user.id).single();
+  if(!profileData) return;
+  appState.user = {
+    id: session.user.id, email: session.user.email, name: profileData.name, branch: profileData.branch,
+    gradYear: profileData.grad_year, interests: profileData.interests, goal: profileData.goal
+  };
+  appState.progress = profileData.progress || {};
+  appState.bookmarks = profileData.bookmarks || { courses:[], projects:[] };
+  updateAuthUI();
+  renderDashboard();
+}
+
+/* ================= ADMIN PANEL ================= */
+function isAdmin(){
+  return appState.user && ADMIN_EMAILS.includes(appState.user.email);
+}
+function updateAdminNavVisibility(){
+  const show = isAdmin();
+  document.getElementById('adminNavLink').style.display = show ? 'inline' : 'none';
+  document.getElementById('adminMobileLink').style.display = show ? 'block' : 'none';
+  document.getElementById('admin').style.display = show ? 'block' : 'none';
+  if(show) loadAdminUsers();
+}
+
+async function loadAdminUsers(){
+  const listEl = document.getElementById('admUserList');
+  const countEl = document.getElementById('admUserCount');
+  if(!listEl) return;
+  if(!backendReady){
+    listEl.innerHTML = `<span class="dash-empty">Connect a backend (see README) to see registered users here.</span>`;
+    countEl.textContent = '0';
+    return;
+  }
+  const { data: rows, error } = await supabaseClient.from('profiles').select('*').order('created_at', { ascending:false });
+  if(error){
+    listEl.innerHTML = `<span class="dash-empty">Could not load users: ${error.message}</span>`;
+    return;
+  }
+  countEl.textContent = rows.length;
+  if(rows.length===0){
+    listEl.innerHTML = `<span class="dash-empty">No one has signed up yet.</span>`;
+    return;
+  }
+  listEl.innerHTML = rows.map(u=>{
+    const totalDone = u.progress ? Object.values(u.progress).reduce((s,arr)=>s+(arr?arr.length:0),0) : 0;
+    return `<div class="dash-list-item" style="flex-direction:column;align-items:flex-start;gap:2px;">
+      <span style="font-weight:600;">${u.name || '(no name)'} ${ADMIN_EMAILS.includes(u.email||'') ? ' · <span style=\"color:var(--amber);\">admin</span>' : ''}</span>
+      <span style="color:var(--muted);font-size:12px;">${u.email || ''} · ${u.branch || '—'}${u.grad_year ? ' · Class of '+u.grad_year : ''}${u.goal ? ' · '+u.goal : ''} · ${totalDone} steps completed</span>
+    </div>`;
+  }).join('');
+}
+
+async function loadAdminContent(){
+  if(!backendReady) return;
+  const { data: courseRows } = await supabaseClient.from('admin_courses').select('*');
+  if(courseRows){
+    courseRows.forEach(row=>{
+      COURSES[row.topic] = { results: row.results };
+    });
+  }
+  const { data: projectRows } = await supabaseClient.from('admin_projects').select('*');
+  if(projectRows){
+    projectRows.forEach(row=>{
+      if(!PROJECTS.find(p=>p.id===row.data.id)) PROJECTS.push(row.data);
+    });
+  }
+  // refresh anything already rendered so new content shows up
+  if(document.getElementById('courseChips')) rebuildCourseChips();
+  if(document.getElementById('projectGrid')) renderProjectGrid();
+  SEARCH_INDEX.length = 0;
+  SEARCH_INDEX.push(...buildSearchIndex());
+}
+function rebuildCourseChips(){
+  courseChips.innerHTML='';
+  Object.keys(COURSES).forEach(topic=>{
+    const chip = document.createElement('button');
+    chip.className='course-chip';
+    chip.textContent = topic;
+    chip.addEventListener('click', ()=>{ courseSearchInput.value = topic; showCourse(topic); });
+    courseChips.appendChild(chip);
+  });
+}
+
+document.getElementById('adminCourseForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const topic = document.getElementById('acTopic').value.trim();
+  if(!topic) return;
+  const results = {
+    beginner: { name: document.getElementById('acBeginnerName').value, url: document.getElementById('acBeginnerUrl').value, type:'Resource' },
+    practical: { name: document.getElementById('acPracticalName').value, url: document.getElementById('acPracticalUrl').value, type:'Resource' },
+    complete: { name: document.getElementById('acCompleteName').value, url: document.getElementById('acCompleteUrl').value, type:'Resource' },
+    projectBased: { name: document.getElementById('acProjectName').value, url: document.getElementById('acProjectUrl').value, type:'Resource' },
+    advanced: { name: document.getElementById('acAdvancedName').value, url: document.getElementById('acAdvancedUrl').value, type:'Resource' },
+  };
+  const feedback = document.getElementById('adminFeedback');
+  if(backendReady){
+    const { error } = await supabaseClient.from('admin_courses').insert({ topic, results, created_by: appState.user.id });
+    if(error){ feedback.textContent = 'Error: '+error.message; feedback.style.color='var(--danger)'; return; }
+  }
+  COURSES[topic] = { results };
+  rebuildCourseChips();
+  SEARCH_INDEX.length = 0;
+  SEARCH_INDEX.push(...buildSearchIndex());
+  e.target.reset();
+  feedback.style.color='var(--accent)';
+  feedback.textContent = `"${topic}" added — it's now live in the Courses section.`;
+});
+
+document.getElementById('adminProjectForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const feedback = document.getElementById('adminFeedback');
+  let proj;
+  try {
+    proj = JSON.parse(document.getElementById('apJson').value);
+  } catch(err){
+    feedback.style.color='var(--danger)';
+    feedback.textContent = 'Invalid JSON — please check the format and try again.';
+    return;
+  }
+  if(!proj.id || !proj.title){
+    feedback.style.color='var(--danger)';
+    feedback.textContent = 'Project must include at least "id" and "title".';
+    return;
+  }
+  if(backendReady){
+    const { error } = await supabaseClient.from('admin_projects').insert({ data: proj, created_by: appState.user.id });
+    if(error){ feedback.textContent = 'Error: '+error.message; feedback.style.color='var(--danger)'; return; }
+  }
+  if(!PROJECTS.find(p=>p.id===proj.id)) PROJECTS.push(proj);
+  renderProjectGrid();
+  SEARCH_INDEX.length = 0;
+  SEARCH_INDEX.push(...buildSearchIndex());
+  e.target.reset();
+  feedback.style.color='var(--accent)';
+  feedback.textContent = `"${proj.title}" added — it's now live in the Projects section.`;
+});
+
+loadAdminContent();
+
+function updateAuthUI(){
+  if(appState.user){
+    authNavBtn.textContent = appState.user.name.split(' ')[0];
+    authMobileBtn.textContent = '👤 ' + appState.user.name.split(' ')[0] + "'s Dashboard";
+  } else {
+    authNavBtn.textContent = 'Login';
+    authMobileBtn.textContent = '👤 Login / Dashboard';
+  }
+  updateAdminNavVisibility();
+}
+authNavBtn.addEventListener('click', ()=>{
+  if(appState.user) document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});
+  else openAuth();
+});
+authMobileBtn.addEventListener('click', ()=>{
+  mobileMenu.classList.remove('open');
+  if(appState.user) document.getElementById('dashboard').scrollIntoView({behavior:'smooth'});
+  else openAuth();
+});
+
+/* ================= DASHBOARD ================= */
+function renderDashboard(){
+  const el = document.getElementById('dashboardContent');
+  if(!appState.user){
+    el.innerHTML = `
+      <div class="dash-guest">
+        <p>Log in or create an account to track your roadmap progress and save courses & projects.</p>
+        <button class="btn primary" id="dashLoginBtn">Login / Sign Up</button>
+      </div>`;
+    document.getElementById('dashLoginBtn').addEventListener('click', openAuth);
+    return;
+  }
+  const u = appState.user;
+  const progressGoals = Object.keys(appState.progress).filter(g=> appState.progress[g].length>0);
+
+  let progressHTML = '';
+  if(progressGoals.length===0){
+    progressHTML = `<p class="dash-empty">No roadmap progress yet — generate a roadmap and mark steps as completed.</p>`;
+  } else {
+    progressHTML = progressGoals.map(g=>{
+      const total = ROADMAPS[g].steps.length;
+      const done = appState.progress[g].length;
+      const pct = Math.round((done/total)*100);
+      return `
+        <div class="dash-progress-row">
+          <div class="dash-progress-top"><span>${g}</span><span>${done}/${total} (${pct}%)</span></div>
+          <div class="dash-progress-bar"><div class="dash-progress-fill" style="width:${pct}%"></div></div>
+        </div>`;
+    }).join('');
+  }
+
+  const savedCourses = appState.bookmarks.courses;
+  const savedProjects = appState.bookmarks.projects.map(id=> PROJECTS.find(p=>p.id===id)).filter(Boolean);
+  const totalCompleted = Object.values(appState.progress).reduce((sum,arr)=>sum+arr.length,0);
+
+  el.innerHTML = `
+    <div class="dash-grid">
+      <div>
+        <div class="dash-card" style="margin-bottom:16px;">
+          <p class="dash-welcome">Welcome, ${u.name} 👋</p>
+          <p class="dash-sub">${u.branch} · B.Tech ${u.gradYear ? '· Class of '+u.gradYear : ''}${u.goal ? ' · Interested in '+u.goal : ''}</p>
+          <h4>Your Roadmap Progress</h4>
+          ${progressHTML}
+        </div>
+        <div class="dash-card">
+          <h4>Saved Courses (${savedCourses.length})</h4>
+          <div class="dash-list">
+            ${savedCourses.length===0 ? '<span class="dash-empty">No courses saved yet.</span>' :
+              savedCourses.map(c=>`<div class="dash-list-item"><span>${c}</span><button data-course="${c}">Remove</button></div>`).join('')}
+          </div>
+        </div>
+        <div class="dash-card" style="margin-top:16px;">
+          <h4>Saved Projects (${savedProjects.length})</h4>
+          <div class="dash-list">
+            ${savedProjects.length===0 ? '<span class="dash-empty">No projects saved yet.</span>' :
+              savedProjects.map(p=>`<div class="dash-list-item"><span>${p.title}</span><button data-project="${p.id}">Remove</button></div>`).join('')}
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="dash-card">
+          <h4>Summary</h4>
+          <div class="dash-stat"><span>Steps completed</span><b>${totalCompleted}</b></div>
+          <div class="dash-stat"><span>Roadmaps started</span><b>${progressGoals.length}</b></div>
+          <div class="dash-stat"><span>Saved courses</span><b>${savedCourses.length}</b></div>
+          <div class="dash-stat"><span>Saved projects</span><b>${savedProjects.length}</b></div>
+          <button class="btn dash-logout" id="dashLogoutBtn" style="width:100%;justify-content:center;">Log out</button>
+        </div>
+      </div>
+    </div>
+    <p class="session-note">${backendReady ? 'Your account, progress, and saved items are stored in your connected database and will be here next time you log in.' : 'Progress and saved items are kept for this browser session only, since no backend is connected yet. Fill in the Supabase config to make this permanent.'}</p>
+  `;
+  document.getElementById('dashLogoutBtn').addEventListener('click', logout);
+  el.querySelectorAll('[data-course]').forEach(btn=>{
+    btn.addEventListener('click', ()=> toggleBookmark('courses', btn.dataset.course));
+  });
+  el.querySelectorAll('[data-project]').forEach(btn=>{
+    btn.addEventListener('click', ()=> toggleBookmark('projects', btn.dataset.project));
+  });
+}
+if(document.getElementById('authNote')){
+  document.getElementById('authNote').textContent = backendReady
+    ? 'Your account and progress will be saved permanently and available whenever you log back in.'
+    : "This is a static demo — no backend is connected yet, so accounts and progress are kept only for this browser session.";
+}
+updateAuthUI();
+renderDashboard();
+restoreSession();
+
+/* ================= SUPER SEARCH ================= */
+function buildSearchIndex(){
+  const index = [];
+  Object.keys(ROADMAPS).forEach(goal=>{
+    index.push({type:'Roadmap', ico:'🗺️', title:goal, sub:ROADMAPS[goal].tagline, action:()=>{ closeSearch(); jumpToRoadmapGoal(goal); }});
+    ROADMAPS[goal].steps.forEach((s,idx)=>{
+      index.push({type:'Roadmap step', ico:'📍', title:s.name, sub:`${goal} — Step ${s.tag}`, action:()=>{ closeSearch(); jumpToRoadmapGoal(goal, idx); }});
+    });
+  });
+  Object.keys(COURSES).forEach(topic=>{
+    index.push({type:'Course', ico:'📚', title:topic, sub:'Curated learning resources', action:()=>{ closeSearch(); document.getElementById('courseSearchInput').value=topic; showCourse(topic); document.getElementById('courses').scrollIntoView({behavior:'smooth'}); }});
+  });
+  EXPLORE.forEach(p=>{
+    index.push({type:'Explore', ico:p.ico, title:p.name, sub:p.desc, action:()=>{ closeSearch(); document.getElementById('roadmap').scrollIntoView({behavior:'smooth'}); }});
+  });
+  PROJECTS.forEach(p=>{
+    index.push({type:'Project', ico:'💻', title:p.title, sub:`${p.category} — ${p.level}`, action:()=>{ closeSearch(); document.getElementById('projects').scrollIntoView({behavior:'smooth'}); setTimeout(()=> openProjectModal(p.id), 300); }});
+  });
+  return index;
+}
+const SEARCH_INDEX = buildSearchIndex();
+
+function jumpToRoadmapGoal(goal, stepIdx){
+  // Pre-fill wizard and generate
+  wState.edu = 'B.Tech'; wState.branch = wState.branch || 'CSE'; wState.goal = goal;
+  generateRoadmap();
+  if(typeof stepIdx === 'number'){
+    setTimeout(()=> openNodeModal(goal, stepIdx), 350);
+  }
+}
+
+const searchOverlay = document.getElementById('searchOverlay');
+const globalSearchInput = document.getElementById('globalSearchInput');
+const searchResults = document.getElementById('searchResults');
+
+function openSearch(prefill){
+  searchOverlay.classList.add('open');
+  globalSearchInput.value = prefill || '';
+  globalSearchInput.focus();
+  renderSearchResults(prefill || '');
+}
+function closeSearch(){ searchOverlay.classList.remove('open'); }
+
+function renderSearchResults(query){
+  const q = query.trim().toLowerCase();
+  if(!q){
+    searchResults.innerHTML = `<div class="search-hint">Try "Python", "AI/ML Engineer", "Git", or "Figma"</div>`;
+    return;
+  }
+  const matches = SEARCH_INDEX.filter(item =>
+    item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)
+  ).slice(0, 20);
+
+  if(matches.length===0){
+    searchResults.innerHTML = `<div class="search-empty">No results for "${query}". Try a different keyword, or ask Mikasa.</div>`;
+    return;
+  }
+
+  const grouped = {};
+  matches.forEach(m=>{ (grouped[m.type] = grouped[m.type] || []).push(m); });
+
+  let html='';
+  Object.keys(grouped).forEach(type=>{
+    html += `<div class="search-cat-label">${type}</div>`;
+    grouped[type].forEach((m,i)=>{
+      html += `<button class="search-result-item" data-type="${type}" data-i="${i}">
+        <span class="sr-ico">${m.ico}</span>
+        <span><span class="sr-title">${m.title}</span><br><span class="sr-sub">${m.sub}</span></span>
+      </button>`;
+    });
+  });
+  searchResults.innerHTML = html;
+
+  [...searchResults.querySelectorAll('.search-result-item')].forEach(btn=>{
+    const type = btn.dataset.type, i = Number(btn.dataset.i);
+    btn.addEventListener('click', ()=> grouped[type][i].action());
+  });
+}
+
+globalSearchInput.addEventListener('input', ()=> renderSearchResults(globalSearchInput.value));
+document.getElementById('searchCloseBtn').addEventListener('click', closeSearch);
+document.getElementById('searchTrigger').addEventListener('click', ()=> openSearch());
+document.getElementById('mobileSearchBtn').addEventListener('click', ()=>{ mobileMenu.classList.remove('open'); openSearch(); });
+searchOverlay.addEventListener('click',(e)=>{ if(e.target===searchOverlay) closeSearch(); });
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeSearch(); });
+
+
+
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburgerBtn.addEventListener('click',()=>{
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.remove('open')));
+
+let wState = {edu:null, branch:null, goal:null};
+let currentStep = 1;
+
+function buildOptions(container, list, key){
+  container.innerHTML='';
+  list.forEach(opt=>{
+    const el = document.createElement('div');
+    el.className='opt';
+    el.tabIndex=0;
+    el.textContent=opt;
+    el.addEventListener('click',()=>selectOption(key, opt, container, el));
+    el.addEventListener('keypress',(e)=>{if(e.key==='Enter') el.click();});
+    container.appendChild(el);
+  });
+}
+buildOptions(document.getElementById('eduOptions'), EDUCATIONS, 'edu');
+buildOptions(document.getElementById('branchOptions'), BRANCHES, 'branch');
+buildOptions(document.getElementById('goalOptions'), GOALS, 'goal');
+
+const nextBtn = document.getElementById('nextBtn');
+const backBtn = document.getElementById('backBtn');
+
+function selectOption(key, val, container, el){
+  wState[key]=val;
+  [...container.children].forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  nextBtn.disabled=false;
+}
+
+function showStep(n){
+  document.querySelectorAll('.wizard-step').forEach(s=>{
+    s.style.display = (Number(s.dataset.step)===n) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.step-dot').forEach(d=>{
+    d.classList.toggle('active', Number(d.dataset.dot)<=n);
+  });
+  backBtn.disabled = n===1;
+  const keyForStep = {1:'edu',2:'branch',3:'goal'};
+  nextBtn.disabled = !wState[keyForStep[n]];
+  nextBtn.textContent = n===3 ? 'Generate My Roadmap' : 'Next';
+}
+
+nextBtn.addEventListener('click',()=>{
+  if(currentStep<3){
+    currentStep++;
+    showStep(currentStep);
+  } else {
+    generateRoadmap();
+  }
+});
+backBtn.addEventListener('click',()=>{
+  if(currentStep>1){currentStep--; showStep(currentStep);}
+});
+showStep(1);
+
+const roadmapResult = document.getElementById('roadmapResult');
+
+function generateRoadmap(){
+  const data = ROADMAPS[wState.goal];
+  roadmapResult.classList.add('show');
+  if(!data){
+    roadmapResult.innerHTML = `
+      <div class="fallback-note">
+        The detailed roadmap for <strong style="color:var(--text)">${wState.goal}</strong> will be added in Version 6 through the Admin Panel.<br><br>
+        For now, try <strong style="color:var(--accent)">AI/ML Engineer</strong> or <strong style="color:var(--accent)">Web Developer</strong> — or ask Mikasa!
+      </div>`;
+    roadmapResult.scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
+  let html = `
+    <div class="roadmap-header">
+      <h3>${wState.goal}</h3>
+      <p>${wState.edu} · ${wState.branch} — ${data.tagline}</p>
+    </div>
+    <div class="path-track">`;
+  data.steps.forEach((s,i)=>{
+    const done = appState.progress[wState.goal] && appState.progress[wState.goal].includes(i);
+    html += `
+      <div class="rnode${done?' done':''}" data-idx="${i}">
+        <div class="dot">${done?'✓':s.tag}</div>
+        <button class="nodebtn" data-goal="${wState.goal}" data-idx="${i}">
+          <span><span class="nname">${s.name}</span><br><span class="ntag">Tap for details</span></span>
+          <span class="chevron">›</span>
+        </button>
+      </div>`;
+  });
+  html += `</div>`;
+  roadmapResult.innerHTML = html;
+  roadmapResult.querySelectorAll('.nodebtn').forEach(btn=>{
+    btn.addEventListener('click',()=>openNodeModal(btn.dataset.goal, Number(btn.dataset.idx)));
+  });
+  roadmapResult.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modalBody = document.getElementById('modalBody');
+
+function openNodeModal(goal, idx){
+  const step = ROADMAPS[goal].steps[idx];
+  const next = ROADMAPS[goal].steps[idx+1];
+  const courseKey = resolveCourseForStep(step.name);
+  modalBody.innerHTML = `
+    <div class="modal-top">
+      <h3>${step.name}</h3>
+      <button class="modal-close" id="modalCloseBtn">✕</button>
+    </div>
+    <span class="modal-tag">STEP ${step.tag} · ${goal}</span>
+    <div class="modal-sec"><h4>Why learn it</h4><p>${step.why}</p></div>
+    <div class="modal-sec"><h4>Prerequisites</h4><p>${step.prereq}</p></div>
+    <div class="modal-sec"><h4>What to learn</h4><ul>${step.learn.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Best resources</h4><ul>${step.resources.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Practice</h4><ul>${step.practice.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>Projects</h4><ul>${step.projects.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="modal-sec"><h4>After this → what next</h4><p>${step.next}</p></div>
+    <div class="modal-actions">
+      <button class="btn primary" id="markDoneBtn">Mark as completed ✓</button>
+      ${next ? `<button class="btn" id="nextNodeBtn">Next: ${next.name} →</button>` : ''}
+    </div>
+    ${courseKey ? `<div class="modal-actions"><button class="btn" id="viewCourseBtn" style="width:100%;justify-content:center;">📚 View course resources for "${courseKey}"</button></div>` : ''}
+  `;
+  modalBackdrop.classList.add('open');
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('markDoneBtn').addEventListener('click', ()=>{
+    const rnode = roadmapResult.querySelector(`.rnode[data-idx="${idx}"]`);
+    if(rnode) rnode.classList.add('done');
+    markStepComplete(goal, idx);
+    closeModal();
+  });
+  const nextNodeBtn = document.getElementById('nextNodeBtn');
+  if(nextNodeBtn){
+    nextNodeBtn.addEventListener('click', ()=> openNodeModal(goal, idx+1));
+  }
+  const viewCourseBtn = document.getElementById('viewCourseBtn');
+  if(viewCourseBtn){
+    viewCourseBtn.addEventListener('click', ()=>{
+      closeModal();
+      document.getElementById('courseSearchInput').value = courseKey;
+      showCourse(courseKey);
+      document.getElementById('courses').scrollIntoView({behavior:'smooth'});
+    });
+  }
+}
+function closeModal(){ modalBackdrop.classList.remove('open'); }
+modalBackdrop.addEventListener('click',(e)=>{ if(e.target===modalBackdrop) closeModal(); });
+
+document.getElementById('heroSearchBtn').addEventListener('click', ()=>{
+  openSearch(document.getElementById('heroSearch').value);
+});
+document.getElementById('heroSearch').addEventListener('keypress',(e)=>{
+  if(e.key==='Enter') openSearch(document.getElementById('heroSearch').value);
+});
+
+const mikasaFab = document.getElementById('mikasaFab');
+const mikasaPanel = document.getElementById('mikasaPanel');
+const mikasaBody = document.getElementById('mikasaBody');
+const mikasaChips = document.getElementById('mikasaChips');
+const mikasaInput = document.getElementById('mikasaInput');
+const mikasaSendBtn = document.getElementById('mikasaSendBtn');
+
+function openMikasa(){
+  mikasaPanel.classList.add('open');
+  if(mikasaBody.children.length===0){
+    addMsg('bot', "Hi! I'm Mikasa 🤖 — DANIVERSOXX's assistant. Ask me about any of the 8 career paths, courses, or project ideas.");
+    renderChips(['Roadmap for cybersecurity','Course for SQL','Project for android','Which roadmap should I choose?']);
+  }
+}
+function closeMikasa(){ mikasaPanel.classList.remove('open'); }
+mikasaFab.addEventListener('click', openMikasa);
+document.getElementById('mikasaNavBtn').addEventListener('click',(e)=>{e.preventDefault(); openMikasa();});
+document.getElementById('mikasaMobileBtn').addEventListener('click',(e)=>{e.preventDefault(); mobileMenu.classList.remove('open'); openMikasa();});
+document.getElementById('mikasaCloseBtn').addEventListener('click', closeMikasa);
+
+function addMsg(who, text){
+  const m = document.createElement('div');
+  m.className = 'msg '+who;
+  m.textContent = text;
+  mikasaBody.appendChild(m);
+  mikasaBody.scrollTop = mikasaBody.scrollHeight;
+}
+
+function renderChips(list){
+  mikasaChips.innerHTML='';
+  list.forEach(c=>{
+    const chip = document.createElement('button');
+    chip.className='chip';
+    chip.textContent = c;
+    chip.addEventListener('click', ()=>{ mikasaInput.value=c; sendMikasa(); });
+    mikasaChips.appendChild(chip);
+  });
+}
+
+function findGoalMatch(q){
+  return Object.keys(ROADMAPS).find(g => q.includes(g.toLowerCase()))
+      || Object.keys(ROADMAPS).find(g => g.toLowerCase().split(/[\s/]+/).some(w=> w.length>3 && q.includes(w)));
+}
+
+function findStepMatch(q){
+  for(const goal of Object.keys(ROADMAPS)){
+    const step = ROADMAPS[goal].steps.find(s=> q.includes(s.name.toLowerCase()));
+    if(step) return {goal, step};
+  }
+  return null;
+}
+
+function mikasaReply(query){
+  const q = query.toLowerCase();
+
+  if(q.includes('next') || q.includes('after')){
+    const stepMatch = findStepMatch(q);
+    if(stepMatch){
+      const {goal, step} = stepMatch;
+      return `After ${step.name} (in the ${goal} roadmap): ${step.next} Generate the '${goal}' roadmap in the Roadmap section to see the full path.`;
+    }
+  }
+
+  if(q.includes('confus') || (q.includes('which') && (q.includes('roadmap')||q.includes('path')||q.includes('goal')))){
+    return "Head to the 'I'm Confused — Help Me Choose' section above the Roadmap Generator — answer 3 quick questions about your interests, level, and goal, and I'll help you land on the right path.";
+  }
+
+  const goalMatch = findGoalMatch(q);
+  if(goalMatch && (q.includes('roadmap') || q.includes('path') || q.includes('become') || q.includes('steps'))){
+    const steps = ROADMAPS[goalMatch].steps.map(s=>s.name).join(' → ');
+    return `Path to becoming a ${goalMatch}: ${steps}. Select '${goalMatch}' in the Roadmap Generator to see full details for each step.`;
+  }
+
+  if(q.includes('project')){
+    let candidates = goalMatch ? PROJECTS.filter(p=>p.category===goalMatch) : PROJECTS;
+    if(q.includes('beginner')) candidates = candidates.filter(p=>p.level==='Beginner');
+    else if(q.includes('intermediate') || q.includes('advanced')) candidates = candidates.filter(p=>p.level!=='Beginner');
+    if(candidates.length>0){
+      const names = candidates.slice(0,3).map(p=>`"${p.title}" (${p.level})`).join(', ');
+      return `Some project ideas${goalMatch ? ' for '+goalMatch : ''}: ${names}. Check the Projects section for full build details, or try 'What Should I Build?' for a personalized pick.`;
+    }
+  }
+
+  const courseQuery = q.replace(/course for|resource for|resources for|where can i learn|where to learn|the best|course|resource/g,'').trim();
+  const courseMatch = findCourseMatch(courseQuery) || findCourseMatch(q);
+  if(courseMatch && (q.includes('course') || q.includes('resource') || q.includes('learn') || q.includes('where'))){
+    const c = COURSES[courseMatch].results.beginner;
+    return `For ${courseMatch}, a great starting point is "${c.name}" (${c.type}). Search '${courseMatch}' in the Courses section for the full set of beginner-to-advanced resources.`;
+  }
+
+  const stepMatch2 = findStepMatch(q);
+  if(stepMatch2){
+    const {goal, step} = stepMatch2;
+    return `${step.name} (part of the ${goal} roadmap): ${step.why} Click on this step in the roadmap for prerequisites, resources, and practice ideas.`;
+  }
+
+  if(q.includes('resume') || q.includes('interview')){
+    return "Resume and interview prep is covered in every roadmap's last step, 'Internship / Job Prep' — DSA practice, mock interviews, and polishing your portfolio.";
+  }
+
+  if(q.includes('git') && (q.includes('understand') || q.includes("don't get") || q.includes('confus'))){
+    return "Think of Git simply: a 'commit' is a save-point, a 'push' sends that save-point to GitHub, and a 'branch' is a separate copy where you can experiment without breaking the real code.";
+  }
+
+  if(goalMatch){
+    return `${goalMatch}: ${ROADMAPS[goalMatch].tagline} Select '${goalMatch}' in the Roadmap Generator to see the full step-by-step path.`;
+  }
+
+  return "I can help with all 8 career paths (AI/ML, Web Dev, Data Science, Software Dev, Android, Cybersecurity, Cloud, UI/UX), plus courses and project ideas. Try asking things like 'roadmap for cybersecurity', 'course for SQL', 'project for android', or 'what comes after python'.";
+}
+
+function sendMikasa(){
+  const val = mikasaInput.value.trim();
+  if(!val) return;
+  addMsg('user', val);
+  mikasaInput.value='';
+  mikasaChips.innerHTML='';
+  setTimeout(()=>{
+    addMsg('bot', mikasaReply(val));
+  }, 380);
+}
+mikasaSendBtn.addEventListener('click', sendMikasa);
+mikasaInput.addEventListener('keypress',(e)=>{ if(e.key==='Enter') sendMikasa(); });
+</script>
+</body>
+</html>
